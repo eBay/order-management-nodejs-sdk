@@ -14,7 +14,7 @@
 
 export { OrderManagementClient } from "./orderManagementClient.js";
 export type { OrderManagementConfiguration } from "./configuration/index.js";
-export { TokenContext, RequestOptions, KiotaAuthProvider } from "./configuration/index.js";
+export { DEFAULT_ALLOWED_HOSTS, RequestOptions, KiotaAuthProvider } from "./configuration/index.js";
 export {
   GeneratedRestClient,
   FulfillmentClient,

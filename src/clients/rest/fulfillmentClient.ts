@@ -61,13 +61,13 @@ export class FulfillmentClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getOrder({
         client: this.client,
         throwOnError: true,
         path: { orderId },
         query,
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -77,12 +77,12 @@ export class FulfillmentClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getOrders({
         client: this.client,
         throwOnError: true,
         query,
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -93,13 +93,13 @@ export class FulfillmentClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       issueRefund({
         client: this.client,
         throwOnError: true,
         path: { order_id: orderId },
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -109,12 +109,12 @@ export class FulfillmentClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getShippingFulfillments({
         client: this.client,
         throwOnError: true,
         path: { orderId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -125,13 +125,13 @@ export class FulfillmentClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       createShippingFulfillment({
         client: this.client,
         throwOnError: true,
         path: { orderId },
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -142,12 +142,12 @@ export class FulfillmentClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getShippingFulfillment({
         client: this.client,
         throwOnError: true,
         path: { fulfillmentId, orderId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -157,12 +157,12 @@ export class FulfillmentClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getPaymentDispute({
         client: this.client,
         throwOnError: true,
         path: { payment_dispute_id: paymentDisputeId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -173,13 +173,13 @@ export class FulfillmentClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       fetchEvidenceContent({
         client: this.client,
         throwOnError: true,
         path: { payment_dispute_id: paymentDisputeId },
         query,
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -189,12 +189,12 @@ export class FulfillmentClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getActivities({
         client: this.client,
         throwOnError: true,
         path: { payment_dispute_id: paymentDisputeId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -204,12 +204,12 @@ export class FulfillmentClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getPaymentDisputeSummaries({
         client: this.client,
         throwOnError: true,
         query,
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -220,13 +220,13 @@ export class FulfillmentClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       contestPaymentDispute({
         client: this.client,
         throwOnError: true,
         path: { payment_dispute_id: paymentDisputeId },
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -237,13 +237,13 @@ export class FulfillmentClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       acceptPaymentDispute({
         client: this.client,
         throwOnError: true,
         path: { payment_dispute_id: paymentDisputeId },
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -254,13 +254,13 @@ export class FulfillmentClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       uploadEvidenceFile({
         client: this.client,
         throwOnError: true,
         path: { payment_dispute_id: paymentDisputeId },
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "multipart/form-data" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "multipart/form-data" },
       })
     );
   }
@@ -271,13 +271,13 @@ export class FulfillmentClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       addEvidence({
         client: this.client,
         throwOnError: true,
         path: { payment_dispute_id: paymentDisputeId },
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -288,13 +288,13 @@ export class FulfillmentClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       updateEvidence({
         client: this.client,
         throwOnError: true,
         path: { payment_dispute_id: paymentDisputeId },
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
