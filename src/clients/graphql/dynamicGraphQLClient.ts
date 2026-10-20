@@ -14,31 +14,38 @@
 
 import type { OrderManagementConfiguration } from "../../configuration/orderManagementConfiguration.js";
 import { RequestOptions } from "../../configuration/requestOptions.js";
-import { TokenContext } from "../../configuration/tokenContext.js";
 import { GraphQLException } from "../../exceptions/graphQLException.js";
 import { OrderManagementException } from "../../exceptions/orderManagementException.js";
 
 /**
- * Executes arbitrary GraphQL documents and returns raw JSON. Escape hatch with no
- * compile-time typing.
+ * Executes arbitrary GraphQL documents and returns raw JSON.
+ *
+ * Escape hatch with no compile-time typing. WARNING — GraphQL injection risk.
+ * Never interpolate user-supplied input directly into the query string. Always
+ * pass dynamic values via `variables` so the server handles escaping.
  */
 export class DynamicGraphQLClient {
   constructor(private readonly config: OrderManagementConfiguration) {}
 
+  /**
+   * Execute an arbitrary GraphQL query or mutation.
+   *
+   * WARNING — GraphQL injection risk. Never interpolate user-supplied input
+   * directly into `query`. Always pass dynamic values via `variables`.
+   */
   async execute(
     query: string,
     variables?: Record<string, unknown>,
     accessToken?: string,
     requestOptions?: RequestOptions
   ): Promise<unknown> {
-    const token = accessToken ?? TokenContext.get() ?? this.config.accessToken;
+    const token = accessToken !== undefined ? accessToken : this.config.accessToken;
     if (!token) {
       throw new OrderManagementException(
         "No access token. Pass accessToken or set OrderManagementConfiguration.accessToken."
       );
     }
     const headers: Record<string, string> = {
-      Authorization: `Bearer ${token}`,
       "Content-Type": "application/json",
       Accept: "application/json",
     };
@@ -51,6 +58,7 @@ export class DynamicGraphQLClient {
         headers[name] = value;
       }
     }
+    headers["Authorization"] = `Bearer ${token}`;
     const body = JSON.stringify(variables === undefined ? { query } : { query, variables });
     const graphqlUrl = this.config.graphQLBaseUrl ?? "https://api.ebay.com/graphql";
     const response = await fetch(graphqlUrl, { method: "POST", headers, body });

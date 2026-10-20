@@ -42,12 +42,12 @@ export class LogisticsClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       cancelShipment({
         client: this.client,
         throwOnError: true,
         path: { shipmentId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -58,12 +58,12 @@ export class LogisticsClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       createFromShippingQuote({
         client: this.client,
         throwOnError: true,
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json", "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json", "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
       })
     );
   }
@@ -74,12 +74,12 @@ export class LogisticsClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       downloadLabelFile({
         client: this.client,
         throwOnError: true,
         path: { shipmentId },
-        headers: { ...this.headers(requestOptions), "Accept": accept },
+        headers: { ...this.headers(accessToken, requestOptions), "Accept": accept },
       })
     );
   }
@@ -89,12 +89,12 @@ export class LogisticsClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getShipment({
         client: this.client,
         throwOnError: true,
         path: { shipmentId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -105,12 +105,12 @@ export class LogisticsClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       createShippingQuote({
         client: this.client,
         throwOnError: true,
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json", "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json", "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
       })
     );
   }
@@ -120,12 +120,12 @@ export class LogisticsClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getShippingQuote({
         client: this.client,
         throwOnError: true,
         path: { shippingQuoteId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
