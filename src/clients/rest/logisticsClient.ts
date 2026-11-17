@@ -17,6 +17,11 @@ import type { KiotaAuthProvider } from "../../configuration/kiotaAuthProvider.js
 import type { RequestOptions } from "../../configuration/requestOptions.js";
 import type { OrderManagementConfiguration } from "../../configuration/orderManagementConfiguration.js";
 import {
+  createClient as createHeyApiClient,
+  createConfig as createHeyApiConfig,
+  type Client as HeyApiClient,
+} from "../../generated/logistics/client/index.js";
+import {
   cancelShipment,
   createFromShippingQuote,
   downloadLabelFile,
@@ -32,9 +37,10 @@ import {
 } from "../../generated/logistics/index.js";
 
 /** Typed logistics REST wrapper. One method per operationId over the generated hey-api client. */
-export class LogisticsClient extends GeneratedRestClient {
+export class LogisticsClient extends GeneratedRestClient<HeyApiClient> {
   constructor(config: OrderManagementConfiguration, auth: KiotaAuthProvider) {
-    super(config.logisticsBaseUrl ?? "https://api.ebay.com/sell/logistics/v1_beta", auth, config);
+    const baseUrl = config.logisticsBaseUrl ?? "https://api.ebay.com/sell/logistics/v1_beta";
+    super(createHeyApiClient(createHeyApiConfig({ baseUrl })), auth, config);
   }
 
   async cancelShipment(

@@ -17,6 +17,11 @@ import type { KiotaAuthProvider } from "../../configuration/kiotaAuthProvider.js
 import type { RequestOptions } from "../../configuration/requestOptions.js";
 import type { OrderManagementConfiguration } from "../../configuration/orderManagementConfiguration.js";
 import {
+  createClient as createHeyApiClient,
+  createConfig as createHeyApiConfig,
+  type Client as HeyApiClient,
+} from "../../generated/fulfillment/client/index.js";
+import {
   getOrder,
   getOrders,
   issueRefund,
@@ -50,9 +55,10 @@ import {
 } from "../../generated/fulfillment/index.js";
 
 /** Typed fulfillment REST wrapper. One method per operationId over the generated hey-api client. */
-export class FulfillmentClient extends GeneratedRestClient {
+export class FulfillmentClient extends GeneratedRestClient<HeyApiClient> {
   constructor(config: OrderManagementConfiguration, auth: KiotaAuthProvider) {
-    super(config.fulfillmentBaseUrl ?? "https://apiz.ebay.com/sell/fulfillment/v1", auth, config);
+    const baseUrl = config.fulfillmentBaseUrl ?? "https://apiz.ebay.com/sell/fulfillment/v1";
+    super(createHeyApiClient(createHeyApiConfig({ baseUrl })), auth, config);
   }
 
   async getOrder(

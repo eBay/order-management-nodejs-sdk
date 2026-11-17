@@ -17,6 +17,11 @@ import type { KiotaAuthProvider } from "../../configuration/kiotaAuthProvider.js
 import type { RequestOptions } from "../../configuration/requestOptions.js";
 import type { OrderManagementConfiguration } from "../../configuration/orderManagementConfiguration.js";
 import {
+  createClient as createHeyApiClient,
+  createConfig as createHeyApiConfig,
+  type Client as HeyApiClient,
+} from "../../generated/post-order-api/client/index.js";
+import {
   checkCancellationEligibility,
   getCancellation,
   createCancellationRequest,
@@ -95,9 +100,10 @@ import {
 } from "../../generated/post-order-api/index.js";
 
 /** Typed post-order-api REST wrapper. One method per operationId over the generated hey-api client. */
-export class PostOrderApiClient extends GeneratedRestClient {
+export class PostOrderApiClient extends GeneratedRestClient<HeyApiClient> {
   constructor(config: OrderManagementConfiguration, auth: KiotaAuthProvider) {
-    super(config.postOrderApiBaseUrl ?? "https://api.ebay.com/post-order/v2", auth, config);
+    const baseUrl = config.postOrderApiBaseUrl ?? "https://api.ebay.com/post-order/v2";
+    super(createHeyApiClient(createHeyApiConfig({ baseUrl })), auth, config);
   }
 
   async checkCancellationEligibility(
