@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import { assertTrustedUrl } from "../../configuration/allowedHosts.js";
 import type { OrderManagementConfiguration } from "../../configuration/orderManagementConfiguration.js";
 import { RequestOptions } from "../../configuration/requestOptions.js";
 import { GraphQLException } from "../../exceptions/graphQLException.js";
@@ -58,9 +59,10 @@ export class DynamicGraphQLClient {
         headers[name] = value;
       }
     }
+    const graphqlUrl = this.config.graphQLBaseUrl ?? "https://api.ebay.com/graphql";
+    assertTrustedUrl(graphqlUrl, this.config.allowedHosts);
     headers["Authorization"] = `Bearer ${token}`;
     const body = JSON.stringify(variables === undefined ? { query } : { query, variables });
-    const graphqlUrl = this.config.graphQLBaseUrl ?? "https://api.ebay.com/graphql";
     const response = await fetch(graphqlUrl, { method: "POST", headers, body });
     if (!response.ok) {
       throw new GraphQLException([`HTTP ${response.status}: ${response.statusText}`]);

@@ -15,4 +15,3 @@
 export { GeneratedRestClient } from "./generatedRestClient.js";
 export { FulfillmentClient } from "./fulfillmentClient.js";
 export { LogisticsClient } from "./logisticsClient.js";
-export { PostOrderApiClient } from "./postOrderApiClient.js";

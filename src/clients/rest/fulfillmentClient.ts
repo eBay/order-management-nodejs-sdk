@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import { GeneratedRestClient } from "./generatedRestClient.js";
+import { assertTrustedUrl } from "../../configuration/allowedHosts.js";
 import type { KiotaAuthProvider } from "../../configuration/kiotaAuthProvider.js";
 import type { RequestOptions } from "../../configuration/requestOptions.js";
 import type { OrderManagementConfiguration } from "../../configuration/orderManagementConfiguration.js";
@@ -37,6 +38,7 @@ import {
   uploadEvidenceFile,
   addEvidence,
   updateEvidence,
+  createAdditionalShippingFulfillment,
   type GetOrderData,
   type GetOrdersData,
   type IssueRefundData,
@@ -52,13 +54,15 @@ import {
   type UploadEvidenceFileData,
   type AddEvidenceData,
   type UpdateEvidenceData,
+  type CreateAdditionalShippingFulfillmentData,
 } from "../../generated/fulfillment/index.js";
 
 /** Typed fulfillment REST wrapper. One method per operationId over the generated hey-api client. */
 export class FulfillmentClient extends GeneratedRestClient<HeyApiClient> {
   constructor(config: OrderManagementConfiguration, auth: KiotaAuthProvider) {
     const baseUrl = config.fulfillmentBaseUrl ?? "https://apiz.ebay.com/sell/fulfillment/v1";
-    super(createHeyApiClient(createHeyApiConfig({ baseUrl })), auth, config);
+    assertTrustedUrl(baseUrl, config.allowedHosts);
+    super(createHeyApiClient(createHeyApiConfig({ baseUrl })), auth, config, baseUrl);
   }
 
   async getOrder(
@@ -143,8 +147,8 @@ export class FulfillmentClient extends GeneratedRestClient<HeyApiClient> {
   }
 
   async getShippingFulfillment(
-    fulfillmentId: NonNullable<GetShippingFulfillmentData["path"]>["fulfillmentId"],
     orderId: NonNullable<GetShippingFulfillmentData["path"]>["orderId"],
+    fulfillmentId: NonNullable<GetShippingFulfillmentData["path"]>["fulfillmentId"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -152,7 +156,7 @@ export class FulfillmentClient extends GeneratedRestClient<HeyApiClient> {
       getShippingFulfillment({
         client: this.client,
         throwOnError: true,
-        path: { fulfillmentId, orderId },
+        path: { orderId, fulfillmentId },
         headers: this.headers(accessToken, requestOptions),
       })
     );
@@ -299,6 +303,23 @@ export class FulfillmentClient extends GeneratedRestClient<HeyApiClient> {
         client: this.client,
         throwOnError: true,
         path: { payment_dispute_id: paymentDisputeId },
+        body,
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
+      })
+    );
+  }
+
+  async createAdditionalShippingFulfillment(
+    orderId: NonNullable<CreateAdditionalShippingFulfillmentData["path"]>["orderId"],
+    body: CreateAdditionalShippingFulfillmentData["body"],
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
+    return this.run(() =>
+      createAdditionalShippingFulfillment({
+        client: this.client,
+        throwOnError: true,
+        path: { orderId },
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })

@@ -21,6 +21,5 @@ export type OrderManagementConfiguration = {
   defaultRequestOptions?: RequestOptions;
   fulfillmentBaseUrl?: string;
   logisticsBaseUrl?: string;
-  postOrderApiBaseUrl?: string;
   graphQLBaseUrl?: string;
 };

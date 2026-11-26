@@ -95,12 +95,6 @@ npx --yes \
   -p typescript@6.0.3 \
   openapi-ts -i .openapi-ts-work/logistics.json -o src/generated/logistics -c @hey-api/client-fetch
 
-echo "Generating post-order-api API client..."
-npx --yes \
-  -p @hey-api/openapi-ts@0.99.0 \
-  -p typescript@6.0.3 \
-  openapi-ts -i .openapi-ts-work/post-order-api.json -o src/generated/post-order-api -c @hey-api/client-fetch
-
 echo "Generating typed GraphQL SDK..."
 npx --yes \
   -p @graphql-codegen/cli@7.4.1 \

@@ -13,6 +13,6 @@
 // limitations under the License.
 
 export type { OrderManagementConfiguration } from "./orderManagementConfiguration.js";
-export { DEFAULT_ALLOWED_HOSTS } from "./allowedHosts.js";
+export { DEFAULT_ALLOWED_HOSTS, LOOPBACK_HOSTS } from "./allowedHosts.js";
 export { RequestOptions } from "./requestOptions.js";
 export { KiotaAuthProvider } from "./kiotaAuthProvider.js";

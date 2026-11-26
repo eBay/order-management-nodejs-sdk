@@ -16,7 +16,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client/index.js';
 import { client } from './client.gen.js';
-import type { AcceptPaymentDisputeData, AcceptPaymentDisputeErrors, AcceptPaymentDisputeResponses, AddEvidenceData, AddEvidenceErrors, AddEvidenceResponses, ContestPaymentDisputeData, ContestPaymentDisputeErrors, ContestPaymentDisputeResponses, CreateShippingFulfillmentData, CreateShippingFulfillmentErrors, CreateShippingFulfillmentResponses, FetchEvidenceContentData, FetchEvidenceContentErrors, FetchEvidenceContentResponses, GetActivitiesData, GetActivitiesErrors, GetActivitiesResponses, GetOrderData, GetOrderErrors, GetOrderResponses, GetOrdersData, GetOrdersErrors, GetOrdersResponses, GetPaymentDisputeData, GetPaymentDisputeErrors, GetPaymentDisputeResponses, GetPaymentDisputeSummariesData, GetPaymentDisputeSummariesErrors, GetPaymentDisputeSummariesResponses, GetShippingFulfillmentData, GetShippingFulfillmentErrors, GetShippingFulfillmentResponses, GetShippingFulfillmentsData, GetShippingFulfillmentsErrors, GetShippingFulfillmentsResponses, IssueRefundData, IssueRefundErrors, IssueRefundResponses, UpdateEvidenceData, UpdateEvidenceErrors, UpdateEvidenceResponses, UploadEvidenceFileData, UploadEvidenceFileErrors, UploadEvidenceFileResponses } from './types.gen.js';
+import type { AcceptPaymentDisputeData, AcceptPaymentDisputeErrors, AcceptPaymentDisputeResponses, AddEvidenceData, AddEvidenceErrors, AddEvidenceResponses, ContestPaymentDisputeData, ContestPaymentDisputeErrors, ContestPaymentDisputeResponses, CreateAdditionalShippingFulfillmentData, CreateAdditionalShippingFulfillmentErrors, CreateAdditionalShippingFulfillmentResponses, CreateShippingFulfillmentData, CreateShippingFulfillmentErrors, CreateShippingFulfillmentResponses, FetchEvidenceContentData, FetchEvidenceContentErrors, FetchEvidenceContentResponses, GetActivitiesData, GetActivitiesErrors, GetActivitiesResponses, GetOrderData, GetOrderErrors, GetOrderResponses, GetOrdersData, GetOrdersErrors, GetOrdersResponses, GetPaymentDisputeData, GetPaymentDisputeErrors, GetPaymentDisputeResponses, GetPaymentDisputeSummariesData, GetPaymentDisputeSummariesErrors, GetPaymentDisputeSummariesResponses, GetShippingFulfillmentData, GetShippingFulfillmentErrors, GetShippingFulfillmentResponses, GetShippingFulfillmentsData, GetShippingFulfillmentsErrors, GetShippingFulfillmentsResponses, IssueRefundData, IssueRefundErrors, IssueRefundResponses, UpdateEvidenceData, UpdateEvidenceErrors, UpdateEvidenceResponses, UploadEvidenceFileData, UploadEvidenceFileErrors, UploadEvidenceFileResponses } from './types.gen.js';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -33,6 +33,8 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
 };
 
 /**
+ * Get a seller order by ID
+ *
  * Use this call to retrieve the contents of an order based on its unique identifier, <i>orderId</i>. This value is returned in the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-order-getorders" target="_blank">getOrders</a> call's <strong>orders.orderId</strong> field when you search for orders by creation date, modification date, or fulfillment status. Include the optional <strong>fieldGroups</strong> query parameter set to <code>TAX_BREAKDOWN</code> to return a breakdown of the taxes and fees. <br><br> The returned <strong>Order</strong> object contains information you can use to create and process fulfillments, including the following: <ul> <li>Information about the buyer and seller</li> <li>Information about the order's line items</li> <li> The plans for packaging, addressing, and shipping the order</li> <li>The status of payment, packaging, addressing, and shipping the order</li> <li>A summary of monetary amounts specific to the order such as pricing, payments, and shipping costs</li> <li>A summary of applied taxes and fees and, optionally, a breakdown of each </li></ul>
  */
 export const getOrder = <ThrowOnError extends boolean = false>(options: Options<GetOrderData, ThrowOnError>): RequestResult<GetOrderResponses, GetOrderErrors, ThrowOnError> => (options.client ?? client).get<GetOrderResponses, GetOrderErrors, ThrowOnError>({
@@ -46,6 +48,8 @@ export const getOrder = <ThrowOnError extends boolean = false>(options: Options<
 });
 
 /**
+ * Search for seller orders
+ *
  * Use this method to search for and retrieve one or more orders based on their creation date, last modification date, or fulfillment status using the <strong>filter</strong> parameter. You can alternatively specify a list of orders using the <strong>orderIds</strong> parameter. Include the optional <strong>fieldGroups</strong> query parameter set to <code>TAX_BREAKDOWN</code> to return a breakdown of the taxes and fees. By default, when no filters are used this call returns all orders created within the last 90 days. <br><br> The returned <strong>Order</strong> objects contain information you can use to create and process fulfillments, including: <ul> <li>Information about the buyer and seller</li> <li>Information about the order's line items</li> <li>The plans for packaging, addressing and shipping the order</li> <li>The status of payment, packaging, addressing, and shipping the order</li> <li>A summary of monetary amounts specific to the order such as pricing, payments, and shipping costs</li> <li>A summary of applied taxes and fees, and optionally a breakdown of each </li></ul> <br> <span class="tablenote"><strong>Important:</strong> In this call, the <strong>cancelStatus.cancelRequests</strong> array is returned but is always empty. Use the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-order-getorder" target="_blank">getOrder</a> call instead, which returns this array fully populated with information about any cancellation requests.</span>
  */
 export const getOrders = <ThrowOnError extends boolean = false>(options?: Options<GetOrdersData, ThrowOnError>): RequestResult<GetOrdersResponses, GetOrdersErrors, ThrowOnError> => (options?.client ?? client).get<GetOrdersResponses, GetOrdersErrors, ThrowOnError>({
@@ -74,6 +78,8 @@ export const issueRefund = <ThrowOnError extends boolean = false>(options: Optio
 });
 
 /**
+ * Get all shipping fulfillments for an order
+ *
  * Use this call to retrieve the contents of all fulfillments currently defined for a specified order based on the order's unique identifier, <strong>orderId</strong>. This value is returned in the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-order-getorders" target="_blank">getOrders</a> call's <strong>members.orderId</strong> field when you search for orders by creation date or shipment status.
  */
 export const getShippingFulfillments = <ThrowOnError extends boolean = false>(options: Options<GetShippingFulfillmentsData, ThrowOnError>): RequestResult<GetShippingFulfillmentsResponses, GetShippingFulfillmentsErrors, ThrowOnError> => (options.client ?? client).get<GetShippingFulfillmentsResponses, GetShippingFulfillmentsErrors, ThrowOnError>({
@@ -87,7 +93,9 @@ export const getShippingFulfillments = <ThrowOnError extends boolean = false>(op
 });
 
 /**
- * When you group an order's line items into one or more packages, each package requires a corresponding plan for handling, addressing, and shipping; this is <i>shipping fulfillment</i>. For each package, execute this call once to generate the shipping fulfillment associated with that package. <br><br> <span class="tablenote"><strong>Note:</strong> A single line item in an order can consist of multiple units of a purchased item, and one unit can consist of multiple parts or components. Although these components might be provided by the manufacturer in separate packaging, the seller must include all components of a given line item in the same package.</span><br>Before using this call for a given package, you must determine which line items are in the package. If the package has been shipped, you should provide the date of shipment in the request. If not provided, it will default to the current date and time.<br><br>This method can also be used to provide proof of delivery for contested payment disputes. To do so, use this method to create a shipping fulfillment and provide shipment tracking information for all line items involved in the dispute. EBay will then pick up this information for the dispute directly.
+ * Create a shipping fulfillment for an order
+ *
+ * This method is used by sellers to create a shipping fulfillment for an order.<p>When you group an order's line items into one or more packages, each package requires a corresponding plan for handling, addressing, and shipping; this is shipping fulfillment. For each package, execute this call once to generate the shipping fulfillment associated with that package.</p><p>Use this method when an order is shipped in a single package, or to create multiple packages for the same order, as long as each package contains different line items from that order. Each call creates one shipping fulfillment for the specified order line items and associates that package with its tracking information.</p><p>Before using this method, determine which line items are included in the package. If the package has already shipped, you should provide the date of shipment in the request. If no shipment date is provided, the current date and time is used.</p><p>If the same line item under an order must be shipped across multiple packages, use the <b>createAdditionalShippingFulfillment</b> method for the additional package shipments. That method is intended primarily to support that use case.</p><p>This method can also be used to provide proof of delivery for contested payment disputes. To do so, create a shipping fulfillment and provide shipment tracking information for all line items involved in the dispute. eBay will then pick up this information for the dispute directly.</p>
  */
 export const createShippingFulfillment = <ThrowOnError extends boolean = false>(options: Options<CreateShippingFulfillmentData, ThrowOnError>): RequestResult<CreateShippingFulfillmentResponses, CreateShippingFulfillmentErrors, ThrowOnError> => (options.client ?? client).post<CreateShippingFulfillmentResponses, CreateShippingFulfillmentErrors, ThrowOnError>({
     security: [{
@@ -100,6 +108,8 @@ export const createShippingFulfillment = <ThrowOnError extends boolean = false>(
 });
 
 /**
+ * Get a specific shipping fulfillment
+ *
  * Use this call to retrieve the contents of a fulfillment based on its unique identifier, <strong>fulfillmentId</strong> (combined with the associated order's <strong>orderId</strong>). The <strong>fulfillmentId</strong> value was originally generated by the <strong>createShippingFulfillment</strong> call and is returned by the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-shipping_fulfillment-getshippingfulfillments" target="_blank">getShippingFulfillments</a> call in the <strong>members.fulfillmentId</strong> field.
  */
 export const getShippingFulfillment = <ThrowOnError extends boolean = false>(options: Options<GetShippingFulfillmentData, ThrowOnError>): RequestResult<GetShippingFulfillmentResponses, GetShippingFulfillmentErrors, ThrowOnError> => (options.client ?? client).get<GetShippingFulfillmentResponses, GetShippingFulfillmentErrors, ThrowOnError>({
@@ -245,4 +255,23 @@ export const updateEvidence = <ThrowOnError extends boolean = false>(options: Op
         }],
     url: '/payment_dispute/{payment_dispute_id}/update_evidence',
     ...options
+});
+
+/**
+ * Create an additional shipping fulfillment for an order
+ *
+ * This method is used by sellers to add an additional shipping fulfillment for an order shipped in multiple packages. Each call creates one additional shipping fulfillment for the specified order line items and associates that package with its own tracking number and shipping carrier. Use this method when an order is fulfilled across multiple packages and each package needs to be tracked separately, including when the same line item is shipped in more than one package.<p>Before using this method, determine which line items are included in the additional package. If the package has already shipped, provide the shipment date in the request. If no shipment date is provided, the current date and time are used.</p><p>After using <b>createAdditionalShippingFulfillment</b>, do not use <b>createShippingFulfillment</b> unless you intend to replace all previously entered fulfillment information.</p>
+ */
+export const createAdditionalShippingFulfillment = <ThrowOnError extends boolean = false>(options: Options<CreateAdditionalShippingFulfillmentData, ThrowOnError>): RequestResult<CreateAdditionalShippingFulfillmentResponses, CreateAdditionalShippingFulfillmentErrors, ThrowOnError> => (options.client ?? client).post<CreateAdditionalShippingFulfillmentResponses, CreateAdditionalShippingFulfillmentErrors, ThrowOnError>({
+    security: [{
+            key: 'api_auth',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/order/{orderId}/shipping_fulfillment/create_additional',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
 });

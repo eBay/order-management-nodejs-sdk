@@ -14,12 +14,11 @@
 
 export { OrderManagementClient } from "./orderManagementClient.js";
 export type { OrderManagementConfiguration } from "./configuration/index.js";
-export { DEFAULT_ALLOWED_HOSTS, RequestOptions, KiotaAuthProvider } from "./configuration/index.js";
+export { DEFAULT_ALLOWED_HOSTS, LOOPBACK_HOSTS, RequestOptions, KiotaAuthProvider } from "./configuration/index.js";
 export {
   GeneratedRestClient,
   FulfillmentClient,
   LogisticsClient,
-  PostOrderApiClient,
 } from "./clients/rest/index.js";
 export {
   DynamicGraphQLClient,

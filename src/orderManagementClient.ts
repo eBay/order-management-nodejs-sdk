@@ -12,8 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { DEFAULT_ALLOWED_HOSTS } from "./configuration/allowedHosts.js";
-import { FulfillmentClient, LogisticsClient, PostOrderApiClient } from "./clients/rest/index.js";
+import { assertTrustedUrl } from "./configuration/allowedHosts.js";
+import { FulfillmentClient, LogisticsClient } from "./clients/rest/index.js";
 import { KiotaAuthProvider } from "./configuration/kiotaAuthProvider.js";
 import { RequestOptions } from "./configuration/requestOptions.js";
 import type { OrderManagementConfiguration } from "./configuration/orderManagementConfiguration.js";
@@ -26,31 +26,13 @@ const DEFAULT_CONFIG: Required<OrderManagementConfiguration> = {
   defaultRequestOptions: new RequestOptions(),
   fulfillmentBaseUrl: "https://apiz.ebay.com/sell/fulfillment/v1",
   logisticsBaseUrl: "https://api.ebay.com/sell/logistics/v1_beta",
-  postOrderApiBaseUrl: "https://api.ebay.com/post-order/v2",
   graphQLBaseUrl: "https://api.ebay.com/graphql",
 };
-
-function validateUrl(url: string, allowedHosts: readonly string[]): void {
-  let parsed: URL;
-  try {
-    parsed = new URL(url);
-  } catch (error) {
-    throw new Error(`Invalid URL format: ${url}`, { cause: error });
-  }
-  if (parsed.protocol !== "https:") {
-    throw new Error(`URL must use https: ${url}`);
-  }
-  const host = parsed.hostname;
-  if (!allowedHosts.includes(host)) {
-    throw new Error(`Invalid host: ${host}. Must be one of: ${allowedHosts.join(", ")}`);
-  }
-}
 
 /** Main facade for the Order Management SDK. */
 export class OrderManagementClient {
   readonly fulfillment: FulfillmentClient;
   readonly logistics: LogisticsClient;
-  readonly postOrderApi: PostOrderApiClient;
   readonly graphql: OrderManagementGraphQLClient;
 
   constructor(config?: OrderManagementConfiguration) {
@@ -77,15 +59,12 @@ export class OrderManagementClient {
         return safe;
       },
     });
-    const allowedHosts = [...DEFAULT_ALLOWED_HOSTS, ...merged.allowedHosts];
-    validateUrl(merged.fulfillmentBaseUrl, allowedHosts);
-    validateUrl(merged.logisticsBaseUrl, allowedHosts);
-    validateUrl(merged.postOrderApiBaseUrl, allowedHosts);
-    validateUrl(merged.graphQLBaseUrl, allowedHosts);
+    assertTrustedUrl(merged.fulfillmentBaseUrl, merged.allowedHosts);
+    assertTrustedUrl(merged.logisticsBaseUrl, merged.allowedHosts);
+    assertTrustedUrl(merged.graphQLBaseUrl, merged.allowedHosts);
     const auth = new KiotaAuthProvider(merged);
     this.fulfillment = new FulfillmentClient(merged, auth);
     this.logistics = new LogisticsClient(merged, auth);
-    this.postOrderApi = new PostOrderApiClient(merged, auth);
     this.graphql = new OrderManagementGraphQLClient(new DynamicGraphQLClient(merged), merged);
   }
 }

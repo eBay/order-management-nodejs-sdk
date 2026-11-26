@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import { GeneratedRestClient } from "./generatedRestClient.js";
+import { assertTrustedUrl } from "../../configuration/allowedHosts.js";
 import type { KiotaAuthProvider } from "../../configuration/kiotaAuthProvider.js";
 import type { RequestOptions } from "../../configuration/requestOptions.js";
 import type { OrderManagementConfiguration } from "../../configuration/orderManagementConfiguration.js";
@@ -40,7 +41,8 @@ import {
 export class LogisticsClient extends GeneratedRestClient<HeyApiClient> {
   constructor(config: OrderManagementConfiguration, auth: KiotaAuthProvider) {
     const baseUrl = config.logisticsBaseUrl ?? "https://api.ebay.com/sell/logistics/v1_beta";
-    super(createHeyApiClient(createHeyApiConfig({ baseUrl })), auth, config);
+    assertTrustedUrl(baseUrl, config.allowedHosts);
+    super(createHeyApiClient(createHeyApiConfig({ baseUrl })), auth, config, baseUrl);
   }
 
   async cancelShipment(

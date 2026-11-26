@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import { GraphQLClient, ClientError } from "graphql-request";
+import { assertTrustedUrl } from "../../configuration/allowedHosts.js";
 import { RequestOptions } from "../../configuration/requestOptions.js";
 import type { OrderManagementConfiguration } from "../../configuration/orderManagementConfiguration.js";
 import { GraphQLException } from "../../exceptions/graphQLException.js";
@@ -21,8 +22,6 @@ import { DynamicGraphQLClient } from "./dynamicGraphQLClient.js";
 import {
   getSdk,
   type SdkFunctionWrapper,
-  type AddListingsToReturnRuleListingGroupMutation,
-  type AddListingsToReturnRuleListingGroupMutationVariables,
   type AppendSellerReturnResponseRuleMutation,
   type AppendSellerReturnResponseRuleMutationVariables,
   type AppendSellerReturnToAddressRuleMutation,
@@ -43,8 +42,6 @@ import {
   type CommitToPurchaseMutationVariables,
   type ContractCancellationQuery,
   type ContractCancellationQueryVariables,
-  type CreateInStoreReturnMutation,
-  type CreateInStoreReturnMutationVariables,
   type CreateItemCommitmentCancellationMutation,
   type CreateItemCommitmentCancellationMutationVariables,
   type CreateOrderCancellationMutation,
@@ -53,14 +50,10 @@ import {
   type CreatePurchaseQuoteMutationVariables,
   type CreatePurchaseQuoteCancellationMutation,
   type CreatePurchaseQuoteCancellationMutationVariables,
-  type CreateReturnRuleListingGroupMutation,
-  type CreateReturnRuleListingGroupMutationVariables,
   type DeclineContractCancellationMutation,
   type DeclineContractCancellationMutationVariables,
   type DeclineReturnMutation,
   type DeclineReturnMutationVariables,
-  type DeleteReturnRuleListingGroupMutation,
-  type DeleteReturnRuleListingGroupMutationVariables,
   type DeleteSellerReturnRuleMutation,
   type DeleteSellerReturnRuleMutationVariables,
   type ItemCommitmentsQuery,
@@ -103,8 +96,6 @@ import {
   type RecordReturnReceivedMutationVariables,
   type RequestPurchaseQuoteMutation,
   type RequestPurchaseQuoteMutationVariables,
-  type ReturnRuleListingGroupQuery,
-  type ReturnRuleListingGroupQueryVariables,
   type SellerContractCancellationsQuery,
   type SellerContractCancellationsQueryVariables,
   type SellerOrderInquiriesQuery,
@@ -143,14 +134,14 @@ type Sdk = ReturnType<typeof getSdk>;
  */
 export class OrderManagementGraphQLClient {
   private readonly sdk: Sdk;
+  private readonly url: string;
 
   constructor(
     private readonly dynamic: DynamicGraphQLClient,
     private readonly config: OrderManagementConfiguration
   ) {
-    const client = new GraphQLClient(
-      this.config.graphQLBaseUrl ?? "https://api.ebay.com/graphql"
-    );
+    this.url = this.config.graphQLBaseUrl ?? "https://api.ebay.com/graphql";
+    const client = new GraphQLClient(this.url);
     const wrapper: SdkFunctionWrapper = async (action) => {
       try {
         return await action();
@@ -177,6 +168,7 @@ export class OrderManagementGraphQLClient {
         "No access token. Pass accessToken or set OrderManagementConfiguration.accessToken."
       );
     }
+    assertTrustedUrl(this.url, this.config.allowedHosts);
     const headers: Record<string, string> = {};
     const defaultOptions = this.config.defaultRequestOptions ?? new RequestOptions();
     for (const [name, value] of defaultOptions.getHeaders()) {
@@ -189,18 +181,6 @@ export class OrderManagementGraphQLClient {
     }
     headers["Authorization"] = `Bearer ${token}`;
     return call(headers);
-  }
-
-  addListingsToReturnRuleListingGroup(
-    variables: AddListingsToReturnRuleListingGroupMutationVariables,
-    accessToken?: string,
-    requestOptions?: RequestOptions
-  ): Promise<AddListingsToReturnRuleListingGroupMutation> {
-    return this.run(
-      (headers) => this.sdk.AddListingsToReturnRuleListingGroup(variables, headers),
-      accessToken,
-      requestOptions
-    );
   }
 
   appendSellerReturnResponseRule(
@@ -323,18 +303,6 @@ export class OrderManagementGraphQLClient {
     );
   }
 
-  createInStoreReturn(
-    variables: CreateInStoreReturnMutationVariables,
-    accessToken?: string,
-    requestOptions?: RequestOptions
-  ): Promise<CreateInStoreReturnMutation> {
-    return this.run(
-      (headers) => this.sdk.CreateInStoreReturn(variables, headers),
-      accessToken,
-      requestOptions
-    );
-  }
-
   createItemCommitmentCancellation(
     variables: CreateItemCommitmentCancellationMutationVariables,
     accessToken?: string,
@@ -383,18 +351,6 @@ export class OrderManagementGraphQLClient {
     );
   }
 
-  createReturnRuleListingGroup(
-    variables: CreateReturnRuleListingGroupMutationVariables,
-    accessToken?: string,
-    requestOptions?: RequestOptions
-  ): Promise<CreateReturnRuleListingGroupMutation> {
-    return this.run(
-      (headers) => this.sdk.CreateReturnRuleListingGroup(variables, headers),
-      accessToken,
-      requestOptions
-    );
-  }
-
   declineContractCancellation(
     variables: DeclineContractCancellationMutationVariables,
     accessToken?: string,
@@ -414,18 +370,6 @@ export class OrderManagementGraphQLClient {
   ): Promise<DeclineReturnMutation> {
     return this.run(
       (headers) => this.sdk.DeclineReturn(variables, headers),
-      accessToken,
-      requestOptions
-    );
-  }
-
-  deleteReturnRuleListingGroup(
-    variables: DeleteReturnRuleListingGroupMutationVariables,
-    accessToken?: string,
-    requestOptions?: RequestOptions
-  ): Promise<DeleteReturnRuleListingGroupMutation> {
-    return this.run(
-      (headers) => this.sdk.DeleteReturnRuleListingGroup(variables, headers),
       accessToken,
       requestOptions
     );
@@ -678,18 +622,6 @@ export class OrderManagementGraphQLClient {
   ): Promise<RequestPurchaseQuoteMutation> {
     return this.run(
       (headers) => this.sdk.RequestPurchaseQuote(variables, headers),
-      accessToken,
-      requestOptions
-    );
-  }
-
-  returnRuleListingGroup(
-    variables: ReturnRuleListingGroupQueryVariables,
-    accessToken?: string,
-    requestOptions?: RequestOptions
-  ): Promise<ReturnRuleListingGroupQuery> {
-    return this.run(
-      (headers) => this.sdk.ReturnRuleListingGroup(variables, headers),
       accessToken,
       requestOptions
     );
