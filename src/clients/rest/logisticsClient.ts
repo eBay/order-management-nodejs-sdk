@@ -53,7 +53,6 @@ export class LogisticsClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       cancelShipment({
         client: this.client,
-        throwOnError: true,
         path: { shipmentId },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -69,7 +68,6 @@ export class LogisticsClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       createFromShippingQuote({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json", "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
       })
@@ -85,7 +83,6 @@ export class LogisticsClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       downloadLabelFile({
         client: this.client,
-        throwOnError: true,
         path: { shipmentId },
         headers: { ...this.headers(accessToken, requestOptions), "Accept": accept },
       })
@@ -100,7 +97,6 @@ export class LogisticsClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getShipment({
         client: this.client,
-        throwOnError: true,
         path: { shipmentId },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -116,7 +112,6 @@ export class LogisticsClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       createShippingQuote({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json", "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
       })
@@ -131,7 +126,6 @@ export class LogisticsClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getShippingQuote({
         client: this.client,
-        throwOnError: true,
         path: { shippingQuoteId },
         headers: this.headers(accessToken, requestOptions),
       })

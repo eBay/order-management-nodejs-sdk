@@ -1541,13 +1541,13 @@ export type Marketplace =
   | 'EBAY_AT'
   /** This value indicates that the listing marketplace is eBay Australia. */
   | 'EBAY_AU'
-  /** This value indicates that the listing marketplace is the French language version of eBay Belgium marketplace.  */
+  /** This value indicates that the listing marketplace is the French language version of eBay Belgium marketplace. */
   | 'EBAY_BEFR'
-  /** This value indicates that the listing marketplace is the Dutch language version of eBay Belgium marketplace.  */
+  /** This value indicates that the listing marketplace is the Dutch language version of eBay Belgium marketplace. */
   | 'EBAY_BENL'
   /** This value indicates that the listing marketplace is the English language version of eBay Canada marketplace. */
   | 'EBAY_CA'
-  /** This value indicates that the listing marketplace is the French language version of eBay Canada marketplace.  */
+  /** This value indicates that the listing marketplace is the French language version of eBay Canada marketplace. */
   | 'EBAY_CAFR'
   /** This value indicates that the listing marketplace is eBay Switzerland. */
   | 'EBAY_CH'
@@ -1577,7 +1577,7 @@ export type Marketplace =
   | 'EBAY_SG'
   /** This value indicates that the listing marketplace is eBay US. */
   | 'EBAY_US'
-  /** This value indicates that the listing marketplace is eBay US Motors.  */
+  /** This value indicates that the listing marketplace is eBay US Motors. */
   | 'EBAY_US_MOTORS';
 
 /** This enumerated type defines how the return label was provided to the buyer. */
@@ -2330,7 +2330,7 @@ export type ReturnRuleConditionInput = {
    * **Note**: Only one listing group can be specified per condition.
    */
   listingGroupCondition?: ReturnListingGroupConditionInput | null | undefined;
-  /** The return refund amount range applicable to the rule condition is applied in this object.  */
+  /** The return refund amount range applicable to the rule condition is applied in this object. */
   refundRangeCondition?: ReturnRefundRangeConditionInput | null | undefined;
   /**
    * This object defines the return reason conditions.
