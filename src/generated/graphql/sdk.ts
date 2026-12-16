@@ -40,7 +40,7 @@ export type AddressInput = {
    */
   city?: string | null | undefined;
   /** The two-letter code representing the country of the street address. */
-  country?: unknown;
+  country?: string | null | undefined;
   /**
    * The email address associated with the buyer (if applicable). A valid email format must be used.
    *
@@ -74,7 +74,7 @@ export type AmountInput = {
   /** A three-letter ISO 4217 code that indicates the currency of the amount in the **value** field. */
   currency: CurrencyAlpha3Code;
   /** The monetary amount, in the currency specified by the **currency** field. */
-  value: unknown;
+  value: string;
 };
 
 /** This input type defines the payload for the **appendSellerReturnResponseRule** mutation which is used to create a single return-to-address rule. The status of new rule will be `ENABLED` by default. */
@@ -2296,7 +2296,7 @@ export type ReturnReasonInput =
  */
 export type ReturnRefundRangeConditionInput = {
   /** The maximum refund amount in currency of listing marketplace. */
-  maxAmountInListingCurrency: unknown;
+  maxAmountInListingCurrency: string;
   /**
    * The minimum refund amount in currency of listing marketplace. The currency for minimum and maximum must be the same.
    *
@@ -2304,7 +2304,7 @@ export type ReturnRefundRangeConditionInput = {
    *
    * **Default**: `0.0`
    */
-  minAmountInListingCurrency?: unknown;
+  minAmountInListingCurrency?: string | null | undefined;
 };
 
 /** This enumerated type provides values that determines how a return request is automatically handled by the system. The values are fixed, non-localized codes that can be safely used in automation logic, integrations, and API responses. */
@@ -2744,7 +2744,7 @@ export type AppendSellerReturnResponseRuleMutation = { appendSellerReturnRespons
               | { code: string, displayText: string }
               | { code: string, displayText: string }
             > }
-          | { __typename: 'ReturnRefundRangeCondition', minRefundAmount: { currency: CurrencyAlpha3Code | null, value: unknown }, maxRefundAmount: { currency: CurrencyAlpha3Code | null, value: unknown } | null }
+          | { __typename: 'ReturnRefundRangeCondition', minRefundAmount: { currency: CurrencyAlpha3Code | null, value: string }, maxRefundAmount: { currency: CurrencyAlpha3Code | null, value: string } | null }
           | { __typename: 'ReturnShipmentOriginCountryCondition', returnShipmentOriginCountries: Array<CountryAlpha2Code> }
         > } }
     | { __typename: 'ReturnRuleFeatureNotEnabledError', errorMessage: string, errorCode: string }
@@ -2810,7 +2810,7 @@ export type AppendSellerReturnToAddressRuleMutation = { appendSellerReturnToAddr
               | { code: string, displayText: string }
               | { code: string, displayText: string }
             > }
-          | { __typename: 'ReturnRefundRangeCondition', maxRefundAmount: { currency: CurrencyAlpha3Code | null, value: unknown } | null, minRefundAmount: { currency: CurrencyAlpha3Code | null, value: unknown } }
+          | { __typename: 'ReturnRefundRangeCondition', maxRefundAmount: { currency: CurrencyAlpha3Code | null, value: string } | null, minRefundAmount: { currency: CurrencyAlpha3Code | null, value: string } }
           | { __typename: 'ReturnShipmentOriginCountryCondition', returnShipmentOriginCountries: Array<CountryAlpha2Code> }
         > }, status:
         | { code: string, displayText: string }
@@ -3408,7 +3408,7 @@ export type ItemCommitmentsQuery = { itemCommitments: { buyerItemCommitments: { 
           | { __typename: 'ItemCommitmentCancelled', label: string, cancelledAt: string, reason: string | null }
           | { __typename: 'ItemCommitmentCompleted', label: string }
           | { __typename: 'ItemCommitmentLocked', label: string }
-        , cancellation: { cancellationId: string, lineItems: Array<{ cancellationLineItemId: string, cancelledQuantity: number | null, requestedQuantity: number }> } | null, refunds: Array<{ refundId: string }> | null, buyer: { userId: string }, seller: { userId: string }, totals: { committedTotal: { original: { value: unknown, currency: CurrencyAlpha3Code | null } } }, lineItem: { quantity: number, item: { itemId: string }, purchaseFlow:
+        , cancellation: { cancellationId: string, lineItems: Array<{ cancellationLineItemId: string, cancelledQuantity: number | null, requestedQuantity: number }> } | null, refunds: Array<{ refundId: string }> | null, buyer: { userId: string }, seller: { userId: string }, totals: { committedTotal: { original: { value: string, currency: CurrencyAlpha3Code | null } } }, lineItem: { quantity: number, item: { itemId: string }, purchaseFlow:
             | { __typename: 'PurchaseFlowAuction', label: string }
             | { __typename: 'PurchaseFlowBestOffer', label: string }
             | { __typename: 'PurchaseFlowBuyItNow', label: string }
@@ -3622,8 +3622,8 @@ export type OrderReturnQuery = { orderReturn:
             | { __typename: 'ReturnOfferDeclined', code: string, displayText: string }
             | { __typename: 'ReturnOfferExpired', code: string, displayText: string }
             | { __typename: 'ReturnOfferPending', code: string, displayText: string }
-          , proposedTerm: Array<{ __typename: 'KeepItemPartialRefundTerm', itemPriceRefundPercentage: number | null, itemShippingPriceWaived: boolean | null, refundAmount: { original: { value: unknown, currency: CurrencyAlpha3Code | null }, exchangeScenario:
-                | { __typename: 'ExchangeAmount', exchangeRate: unknown, exchangeAt: string | null, amount: { value: unknown, currency: CurrencyAlpha3Code | null } }
+          , proposedTerm: Array<{ __typename: 'KeepItemPartialRefundTerm', itemPriceRefundPercentage: number | null, itemShippingPriceWaived: boolean | null, refundAmount: { original: { value: string, currency: CurrencyAlpha3Code | null }, exchangeScenario:
+                | { __typename: 'ExchangeAmount', exchangeRate: string | null, exchangeAt: string | null, amount: { value: string, currency: CurrencyAlpha3Code | null } }
                 | { __typename: 'InvalidExchangeScenarioInputError', errorCode: string, errorMessage: string }
                | null }, returnLineItem: { returnLineItemId: string, requestedQuantity: number | null, returnNote: string | null, returnReason:
                 | { code: string, displayText: string }
@@ -3785,8 +3785,8 @@ export type ProposeKeepItemWithPartialRefundMutation = { proposeKeepItemWithPart
             | { __typename: 'ReturnOfferDeclined', code: string, displayText: string }
             | { __typename: 'ReturnOfferExpired', code: string, displayText: string }
             | { __typename: 'ReturnOfferPending', code: string, displayText: string }
-          , proposedTerm: Array<{ __typename: 'KeepItemPartialRefundTerm', itemPriceRefundPercentage: number | null, itemShippingPriceWaived: boolean | null, refundAmount: { original: { value: unknown, currency: CurrencyAlpha3Code | null }, exchangeScenario:
-                | { __typename: 'ExchangeAmount', exchangeRate: unknown, exchangeAt: string | null, amount: { value: unknown, currency: CurrencyAlpha3Code | null } }
+          , proposedTerm: Array<{ __typename: 'KeepItemPartialRefundTerm', itemPriceRefundPercentage: number | null, itemShippingPriceWaived: boolean | null, refundAmount: { original: { value: string, currency: CurrencyAlpha3Code | null }, exchangeScenario:
+                | { __typename: 'ExchangeAmount', exchangeRate: string | null, exchangeAt: string | null, amount: { value: string, currency: CurrencyAlpha3Code | null } }
                 | { __typename: 'InvalidExchangeScenarioInputError', errorCode: string, errorMessage: string }
                | null }, returnLineItem: { returnLineItemId: string, requestedQuantity: number | null, returnNote: string | null, returnReason:
                 | { code: string, displayText: string }
@@ -3891,7 +3891,7 @@ export type PurchaseQuoteLineItemsByIdsQueryVariables = Exact<{
 export type PurchaseQuoteLineItemsByIdsQuery = { purchaseQuoteLineItemsByIds:
     | { __typename: 'PurchaseQuoteLineItemsByIdsCompleteFailure', errorCode: string, errorMessage: string, failures: Array<{ errorCode: string, displayMessage: string, inputPurchaseQuoteLineItemId: string, retryable: boolean }> }
     | { __typename: 'PurchaseQuoteLineItemsByIdsPartialFailure', errorMessage: string, errorCode: string, purchaseQuoteLineItems: Array<{ purchaseQuoteLineItemId: string }>, failures: Array<{ errorCode: string, displayMessage: string, inputPurchaseQuoteLineItemId: string, retryable: boolean }> }
-    | { __typename: 'PurchaseQuoteLineItemsByIdsSuccess', purchaseQuoteLineItems: Array<{ purchaseQuoteLineItemId: string, lineItemSource: { __typename: 'ItemCommitment', itemCommitmentId: string }, totals: { total: { original: { value: unknown, currency: CurrencyAlpha3Code | null } } } }> }
+    | { __typename: 'PurchaseQuoteLineItemsByIdsSuccess', purchaseQuoteLineItems: Array<{ purchaseQuoteLineItemId: string, lineItemSource: { __typename: 'ItemCommitment', itemCommitmentId: string }, totals: { total: { original: { value: string, currency: CurrencyAlpha3Code | null } } } }> }
    };
 
 export type PurchaseQuotesQueryVariables = Exact<{
@@ -4154,8 +4154,8 @@ export type SellerOrderReturnsQuery = { sellerOrderReturns:
               | { __typename: 'ReturnOfferDeclined', code: string, displayText: string }
               | { __typename: 'ReturnOfferExpired', code: string, displayText: string }
               | { __typename: 'ReturnOfferPending', code: string, displayText: string }
-            , proposedTerm: Array<{ __typename: 'KeepItemPartialRefundTerm', itemPriceRefundPercentage: number | null, itemShippingPriceWaived: boolean | null, refundAmount: { original: { value: unknown, currency: CurrencyAlpha3Code | null }, exchangeScenario:
-                  | { __typename: 'ExchangeAmount', exchangeRate: unknown, exchangeAt: string | null, amount: { value: unknown, currency: CurrencyAlpha3Code | null } }
+            , proposedTerm: Array<{ __typename: 'KeepItemPartialRefundTerm', itemPriceRefundPercentage: number | null, itemShippingPriceWaived: boolean | null, refundAmount: { original: { value: string, currency: CurrencyAlpha3Code | null }, exchangeScenario:
+                  | { __typename: 'ExchangeAmount', exchangeRate: string | null, exchangeAt: string | null, amount: { value: string, currency: CurrencyAlpha3Code | null } }
                   | { __typename: 'InvalidExchangeScenarioInputError', errorCode: string, errorMessage: string }
                  | null } }> } } | null }>, pagination: { nextCursor: string | null, previousCursor: string | null } }
    };
@@ -4389,7 +4389,7 @@ export type UpdateSellerReturnResponseRuleConditionMutation = { updateSellerRetu
               | { code: string, displayText: string }
               | { code: string, displayText: string }
             > }
-          | { __typename: 'ReturnRefundRangeCondition', minRefundAmount: { value: unknown, currency: CurrencyAlpha3Code | null }, maxRefundAmount: { value: unknown, currency: CurrencyAlpha3Code | null } | null }
+          | { __typename: 'ReturnRefundRangeCondition', minRefundAmount: { value: string, currency: CurrencyAlpha3Code | null }, maxRefundAmount: { value: string, currency: CurrencyAlpha3Code | null } | null }
           | { __typename: 'ReturnShipmentOriginCountryCondition', returnShipmentOriginCountries: Array<CountryAlpha2Code> }
         > } }
     | { __typename: 'ReturnRuleFeatureNotEnabledError', errorCode: string, errorMessage: string }
@@ -4444,7 +4444,7 @@ export type UpdateSellerReturnResponseRulesPrioritiesMutation = { updateSellerRe
                 | { code: string, displayText: string }
                 | { code: string, displayText: string }
               > }
-            | { __typename: 'ReturnRefundRangeCondition', maxRefundAmount: { currency: CurrencyAlpha3Code | null, value: unknown } | null, minRefundAmount: { currency: CurrencyAlpha3Code | null, value: unknown } }
+            | { __typename: 'ReturnRefundRangeCondition', maxRefundAmount: { currency: CurrencyAlpha3Code | null, value: string } | null, minRefundAmount: { currency: CurrencyAlpha3Code | null, value: string } }
             | { __typename: 'ReturnShipmentOriginCountryCondition', returnShipmentOriginCountries: Array<CountryAlpha2Code> }
           > } }> }
    };
@@ -4483,7 +4483,7 @@ export type UpdateSellerReturnRuleStatusMutation = { updateSellerReturnRuleStatu
               | { code: string, displayText: string }
               | { code: string, displayText: string }
             > }
-          | { __typename: 'ReturnRefundRangeCondition', maxRefundAmount: { currency: CurrencyAlpha3Code | null, value: unknown } | null, minRefundAmount: { currency: CurrencyAlpha3Code | null, value: unknown } }
+          | { __typename: 'ReturnRefundRangeCondition', maxRefundAmount: { currency: CurrencyAlpha3Code | null, value: string } | null, minRefundAmount: { currency: CurrencyAlpha3Code | null, value: string } }
           | { __typename: 'ReturnShipmentOriginCountryCondition', returnShipmentOriginCountries: Array<CountryAlpha2Code> }
         > } }
     | { __typename: 'ReturnRuleFeatureNotEnabledError', errorCode: string, errorMessage: string }
@@ -4518,7 +4518,7 @@ export type UpdateSellerReturnRuleStatusMutation = { updateSellerReturnRuleStatu
               | { code: string, displayText: string }
               | { code: string, displayText: string }
             > }
-          | { __typename: 'ReturnRefundRangeCondition', maxRefundAmount: { currency: CurrencyAlpha3Code | null, value: unknown } | null, minRefundAmount: { currency: CurrencyAlpha3Code | null, value: unknown } }
+          | { __typename: 'ReturnRefundRangeCondition', maxRefundAmount: { currency: CurrencyAlpha3Code | null, value: string } | null, minRefundAmount: { currency: CurrencyAlpha3Code | null, value: string } }
           | { __typename: 'ReturnShipmentOriginCountryCondition', returnShipmentOriginCountries: Array<CountryAlpha2Code> }
         > } }
    };
@@ -4575,7 +4575,7 @@ export type UpdateSellerReturnToAddressRuleConditionMutation = { updateSellerRet
               | { code: string, displayText: string }
               | { code: string, displayText: string }
             > }
-          | { __typename: 'ReturnRefundRangeCondition', minRefundAmount: { value: unknown, currency: CurrencyAlpha3Code | null }, maxRefundAmount: { value: unknown, currency: CurrencyAlpha3Code | null } | null }
+          | { __typename: 'ReturnRefundRangeCondition', minRefundAmount: { value: string, currency: CurrencyAlpha3Code | null }, maxRefundAmount: { value: string, currency: CurrencyAlpha3Code | null } | null }
           | { __typename: 'ReturnShipmentOriginCountryCondition', returnShipmentOriginCountries: Array<CountryAlpha2Code> }
         > } }
    };
@@ -4619,7 +4619,7 @@ export type UpdateSellerReturnToAddressRulesPrioritiesMutation = { updateSellerR
                 | { displayText: string, code: string }
                 | { displayText: string, code: string }
               > }
-            | { __typename: 'ReturnRefundRangeCondition', maxRefundAmount: { currency: CurrencyAlpha3Code | null, value: unknown } | null, minRefundAmount: { currency: CurrencyAlpha3Code | null, value: unknown } }
+            | { __typename: 'ReturnRefundRangeCondition', maxRefundAmount: { currency: CurrencyAlpha3Code | null, value: string } | null, minRefundAmount: { currency: CurrencyAlpha3Code | null, value: string } }
             | { __typename: 'ReturnShipmentOriginCountryCondition', returnShipmentOriginCountries: Array<CountryAlpha2Code> }
           > } }> }
    };
