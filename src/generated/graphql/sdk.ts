@@ -2260,6 +2260,8 @@ export type ReturnReasonConditionInput = {
 
 /** This enumerated type provides values for the reason of a return. Available values can change based on the return request and category of the item. In countries where the Return reason is not mandatory to provide, it returns as `UNDISCLOSED`. */
 export type ReturnReasonInput =
+  /** This enum value indicates that the item is being returned because the item arrived later than expected. */
+  | 'ARRIVED_LATE'
   /** This enum value indicates that the item is being returned because it is counterfeit. */
   | 'COUNTERFEIT'
   /** This enum value indicates that the item is being returned because it was damaged when received. */
@@ -2284,6 +2286,8 @@ export type ReturnReasonInput =
   | 'ORDERED_WRONG_SIZE'
   /** This enum value indicates that the customer did not disclose the reason for the return. */
   | 'UNDISCLOSED'
+  /** This enum value indicates that the item is being returned because the buyer is exercising their right of withdrawal. */
+  | 'WITHDRAW_FROM_PURCHASE_CONTRACT'
   /** This enum value indicates that the item is being returned as the wrong item was received instead of the one that was purchased. */
   | 'WRONG_ITEM_RECEIVED';
 
@@ -2743,6 +2747,8 @@ export type AppendSellerReturnResponseRuleMutation = { appendSellerReturnRespons
               | { code: string, displayText: string }
               | { code: string, displayText: string }
               | { code: string, displayText: string }
+              | { code: string, displayText: string }
+              | { code: string, displayText: string }
             > }
           | { __typename: 'ReturnRefundRangeCondition', minRefundAmount: { currency: CurrencyAlpha3Code | null, value: string }, maxRefundAmount: { currency: CurrencyAlpha3Code | null, value: string } | null }
           | { __typename: 'ReturnShipmentOriginCountryCondition', returnShipmentOriginCountries: Array<CountryAlpha2Code> }
@@ -2793,6 +2799,8 @@ export type AppendSellerReturnToAddressRuleMutation = { appendSellerReturnToAddr
           | { __typename: 'ReturnItemLocationCountryCondition', itemLocationCountries: Array<CountryAlpha2Code> }
           | { __typename: 'ReturnListingGroupCondition', returnRuleListingGroupId: string }
           | { __typename: 'ReturnReasonCondition', returnReasonList: Array<
+              | { code: string, displayText: string }
+              | { code: string, displayText: string }
               | { code: string, displayText: string }
               | { code: string, displayText: string }
               | { code: string, displayText: string }
@@ -3613,6 +3621,8 @@ export type OrderReturnQuery = { orderReturn:
           | { code: string, displayText: string }
           | { code: string, displayText: string }
           | { code: string, displayText: string }
+          | { code: string, displayText: string }
+          | { code: string, displayText: string }
         , orderLineItem: { orderLineItemId: string }, listingRestockTasks: Array<{ __typename: 'PostPurchaseListingRelistTask', relistStatus:
             | { code: string, displayText: string }
             | { code: string, displayText: string }
@@ -3626,6 +3636,8 @@ export type OrderReturnQuery = { orderReturn:
                 | { __typename: 'ExchangeAmount', exchangeRate: string | null, exchangeAt: string | null, amount: { value: string, currency: CurrencyAlpha3Code | null } }
                 | { __typename: 'InvalidExchangeScenarioInputError', errorCode: string, errorMessage: string }
                | null }, returnLineItem: { returnLineItemId: string, requestedQuantity: number | null, returnNote: string | null, returnReason:
+                | { code: string, displayText: string }
+                | { code: string, displayText: string }
                 | { code: string, displayText: string }
                 | { code: string, displayText: string }
                 | { code: string, displayText: string }
@@ -3789,6 +3801,8 @@ export type ProposeKeepItemWithPartialRefundMutation = { proposeKeepItemWithPart
                 | { __typename: 'ExchangeAmount', exchangeRate: string | null, exchangeAt: string | null, amount: { value: string, currency: CurrencyAlpha3Code | null } }
                 | { __typename: 'InvalidExchangeScenarioInputError', errorCode: string, errorMessage: string }
                | null }, returnLineItem: { returnLineItemId: string, requestedQuantity: number | null, returnNote: string | null, returnReason:
+                | { code: string, displayText: string }
+                | { code: string, displayText: string }
                 | { code: string, displayText: string }
                 | { code: string, displayText: string }
                 | { code: string, displayText: string }
@@ -4145,6 +4159,8 @@ export type SellerOrderReturnsQuery = { sellerOrderReturns:
             | { code: string, displayText: string }
             | { code: string, displayText: string }
             | { code: string, displayText: string }
+            | { code: string, displayText: string }
+            | { code: string, displayText: string }
           , orderLineItem: { orderLineItemId: string }, listingRestockTasks: Array<{ __typename: 'PostPurchaseListingRelistTask', relistStatus:
               | { code: string, displayText: string }
               | { code: string, displayText: string }
@@ -4388,6 +4404,8 @@ export type UpdateSellerReturnResponseRuleConditionMutation = { updateSellerRetu
               | { code: string, displayText: string }
               | { code: string, displayText: string }
               | { code: string, displayText: string }
+              | { code: string, displayText: string }
+              | { code: string, displayText: string }
             > }
           | { __typename: 'ReturnRefundRangeCondition', minRefundAmount: { value: string, currency: CurrencyAlpha3Code | null }, maxRefundAmount: { value: string, currency: CurrencyAlpha3Code | null } | null }
           | { __typename: 'ReturnShipmentOriginCountryCondition', returnShipmentOriginCountries: Array<CountryAlpha2Code> }
@@ -4443,6 +4461,8 @@ export type UpdateSellerReturnResponseRulesPrioritiesMutation = { updateSellerRe
                 | { code: string, displayText: string }
                 | { code: string, displayText: string }
                 | { code: string, displayText: string }
+                | { code: string, displayText: string }
+                | { code: string, displayText: string }
               > }
             | { __typename: 'ReturnRefundRangeCondition', maxRefundAmount: { currency: CurrencyAlpha3Code | null, value: string } | null, minRefundAmount: { currency: CurrencyAlpha3Code | null, value: string } }
             | { __typename: 'ReturnShipmentOriginCountryCondition', returnShipmentOriginCountries: Array<CountryAlpha2Code> }
@@ -4482,6 +4502,8 @@ export type UpdateSellerReturnRuleStatusMutation = { updateSellerReturnRuleStatu
               | { code: string, displayText: string }
               | { code: string, displayText: string }
               | { code: string, displayText: string }
+              | { code: string, displayText: string }
+              | { code: string, displayText: string }
             > }
           | { __typename: 'ReturnRefundRangeCondition', maxRefundAmount: { currency: CurrencyAlpha3Code | null, value: string } | null, minRefundAmount: { currency: CurrencyAlpha3Code | null, value: string } }
           | { __typename: 'ReturnShipmentOriginCountryCondition', returnShipmentOriginCountries: Array<CountryAlpha2Code> }
@@ -4501,6 +4523,8 @@ export type UpdateSellerReturnRuleStatusMutation = { updateSellerReturnRuleStatu
           | { __typename: 'ReturnItemLocationCountryCondition', itemLocationCountries: Array<CountryAlpha2Code> }
           | { __typename: 'ReturnListingGroupCondition', returnRuleListingGroupId: string }
           | { __typename: 'ReturnReasonCondition', returnReasonList: Array<
+              | { code: string, displayText: string }
+              | { code: string, displayText: string }
               | { code: string, displayText: string }
               | { code: string, displayText: string }
               | { code: string, displayText: string }
@@ -4574,6 +4598,8 @@ export type UpdateSellerReturnToAddressRuleConditionMutation = { updateSellerRet
               | { code: string, displayText: string }
               | { code: string, displayText: string }
               | { code: string, displayText: string }
+              | { code: string, displayText: string }
+              | { code: string, displayText: string }
             > }
           | { __typename: 'ReturnRefundRangeCondition', minRefundAmount: { value: string, currency: CurrencyAlpha3Code | null }, maxRefundAmount: { value: string, currency: CurrencyAlpha3Code | null } | null }
           | { __typename: 'ReturnShipmentOriginCountryCondition', returnShipmentOriginCountries: Array<CountryAlpha2Code> }
@@ -4602,6 +4628,8 @@ export type UpdateSellerReturnToAddressRulesPrioritiesMutation = { updateSellerR
             | { __typename: 'ReturnItemLocationCountryCondition', itemLocationCountries: Array<CountryAlpha2Code> }
             | { __typename: 'ReturnListingGroupCondition', returnRuleListingGroupId: string }
             | { __typename: 'ReturnReasonCondition', returnReasonList: Array<
+                | { displayText: string, code: string }
+                | { displayText: string, code: string }
                 | { displayText: string, code: string }
                 | { displayText: string, code: string }
                 | { displayText: string, code: string }
