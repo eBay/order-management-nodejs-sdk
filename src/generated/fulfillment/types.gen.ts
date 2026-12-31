@@ -19,7 +19,7 @@ export type ClientOptions = {
 };
 
 /**
- * This type is used by base request of the <strong>acceptPaymentDispute</strong> method.
+ * This type is used by the base request of the <strong>acceptPaymentDispute</strong> method.
  */
 export type AcceptPaymentDisputeRequest = {
     /**
@@ -38,7 +38,7 @@ export type AcceptPaymentDisputeRequest = {
 export type AcknowledgeStatusEnum = 'UNACKNOWLEDGED' | 'ACKNOWLEDGED';
 
 /**
- * This enumerated type defines the different activities that can occur with a payment dispute. Different actors perform different activities. <p> <span class="tablenote"><strong>Note:</strong> Presently, there is not an API method for the seller to appeal a dispute decision. <a href="https://www.ebay.com/help/selling/managing-returns-refunds/appeal-ebays-decision-return-missing-item-sellers?id=4369#section2 " target="_blank">How to appeal a decision</a> contains the process for starting an appeal.</span></p> | - **DISPUTE_OPENED**: This enumeration value indicates that the buyer opened up a payment dispute against the seller. - **ADDITIONAL_EVIDENCE_REQUEST**: This enumeration value indicates that eBay requested additional evidence from the seller to help settle the payment dispute. - **EVIDENCE_PROVIDED&**: This enumeration value indicates that the seller submitted an evidence file to help settle the payment dispute in their favor. - **EVIDENCE_REQUEST_OVERDUE**: This enumeration value indicates that the seller's response to an evidence request from eBay is overdue. - **DEFENCE_EXECUTED**: This enumeration value indicates that eBay has provided the seller's submitted evidence to the payment processor. - **DISPUTE_CLOSED**: This enumeration value indicates that the payment dispute has been closed. The seller would use a getPaymentDispute call and look for the resolution.reasonForClosure value in the response to see the outcome. - **SELLER_ACCEPT**: This enumeration value indicates that the seller accepted the payment dispute and agrees to issue a refund to buyer. - **SELLER_ACCEPT_WITH_RETURN** - This enumeration value indicates that the seller has accepted the payment dispute and agrees to issue a refund to buyer as soon as the item is returned to the seller. - **SELLER_CONTEST**: This enumeration value indicates that the seller is contesting the payment dispute. - **DISPUTE_UPDATED**: This enumeration value indicates that the payment dispute has been updated. - **SELLER_RESPONSE_OVERDUE**: This enumeration value indicates that the seller's response to the payment dispute is overdue. - **DISPUTE_REOPENED**: This enumeration value indicates that a previously closed payment dispute has been reopened. - **DISPUTE_REVERSED**: This enumeration value indicates that in the case of a dispute that was previously closed as Seller Lost, the decision has been reversed to Seller Won. eBay will credit back to the seller the amount that was recouped by eBay when the dispute was originally closed as Seller Lost. - **APPEAL_DENIED**: This enumeration value indicates eBay has declined the seller's appeal and upheld the original decision. - **APPEAL_GRANTED**: This enumeration value indicates eBay has granted the seller's appeal.
+ * This enumerated type defines the different activities that can occur with a payment dispute. Different actors perform different activities. <p> <span class="tablenote"><strong>Note:</strong> Presently, there is not an API method for the seller to appeal a dispute decision. <a href="https://www.ebay.com/help/selling/managing-returns-refunds/appeal-ebays-decision-return-missing-item-sellers?id=4369#section2 " target="_blank">How to appeal a decision</a> contains the process for starting an appeal.</span></p> | - **DISPUTE_OPENED**: This enumeration value indicates that the buyer opened up a payment dispute against the seller. - **ADDITIONAL_EVIDENCE_REQUEST**: This enumeration value indicates that eBay requested additional evidence from the seller to help settle the payment dispute. - **EVIDENCE_PROVIDED**: This enumeration value indicates that the seller submitted an evidence file to help settle the payment dispute in their favor. - **EVIDENCE_REQUEST_OVERDUE**: This enumeration value indicates that the seller's response to an evidence request from eBay is overdue. - **DEFENCE_EXECUTED**: This enumeration value indicates that eBay has provided the seller's submitted evidence to the payment processor. - **DISPUTE_CLOSED**: This enumeration value indicates that the payment dispute has been closed. The seller would use a <strong>getPaymentDispute</strong> method and look for the resolution.reasonForClosure value in the response to see the outcome. - **SELLER_ACCEPT**: This enumeration value indicates that the seller accepted the payment dispute and agrees to issue a refund to buyer. - **SELLER_ACCEPT_WITH_RETURN**: This enumeration value indicates that the seller has accepted the payment dispute and agrees to issue a refund to buyer as soon as the item is returned to the seller. - **SELLER_CONTEST**: This enumeration value indicates that the seller is contesting the payment dispute. - **DISPUTE_UPDATED**: This enumeration value indicates that the payment dispute has been updated. - **SELLER_RESPONSE_OVERDUE**: This enumeration value indicates that the seller's response to the payment dispute is overdue. - **DISPUTE_REOPENED**: This enumeration value indicates that a previously closed payment dispute has been reopened. - **DISPUTE_REVERSED**: This enumeration value indicates that in the case of a dispute that was previously closed as Seller Lost, the decision has been reversed to Seller Won. eBay will credit back to the seller the amount that was recouped by eBay when the dispute was originally closed as Seller Lost. - **APPEAL_DENIED**: This enumeration value indicates eBay has declined the seller's appeal and upheld the original decision. - **APPEAL_GRANTED**: This enumeration value indicates eBay has granted the seller's appeal.
  */
 export type ActivityEnum = 'DISPUTE_OPENED' | 'ADDITIONAL_EVIDENCE_REQUEST' | 'EVIDENCE_PROVIDED' | 'EVIDENCE_REQUEST_OVERDUE' | 'DEFENCE_EXECUTED' | 'DISPUTE_CLOSED' | 'SELLER_ACCEPT' | 'SELLER_ACCEPT_WITH_RETURN' | 'SELLER_CONTEST' | 'DISPUTE_UPDATED' | 'SELLER_RESPONSE_OVERDUE' | 'DISPUTE_REOPENED' | 'DISPUTE_REVERSED' | 'APPEAL_DENIED' | 'APPEAL_GRANTED';
 
@@ -50,7 +50,7 @@ export type ActorEnum = 'SELLER' | 'BUYER' | 'CS_AGENT' | 'SYSTEM';
 /**
  * This type is used by the request payload of the <strong>addEvidence</strong> method. The <strong>addEvidence</strong> method is used to create a new evidence set against a payment dispute with one or more evidence files.
  */
-export type AddEvidencePaymentDisputeRequest = ProcessEvidencePaymentDisputeRequest & {
+export type AddEvidencePaymentDisputeRequest = {
     /**
      * This field is used to indicate the type of evidence being provided through one or more evidence files. All evidence files (if more than one) should be associated with the evidence type passed in this field.<br><br>See the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-payment_dispute-addevidence.evidencetypeenum" target="_blank ">EvidenceTypeEnum</a> type for the supported evidence types.
      */
@@ -66,11 +66,11 @@ export type AddEvidencePaymentDisputeRequest = ProcessEvidencePaymentDisputeRequ
 };
 
 /**
- * This type is used by the response payload of the <strong>addEvidence</strong> method. Its only field is an unique identifier of an evidence set.
+ * This type is used by the response payload of the <strong>addEvidence</strong> method. Its only field is a unique identifier of an evidence set.
  */
 export type AddEvidencePaymentDisputeResponse = {
     /**
-     * The value returned in this field is the unique identifier of the newly-created evidence set. Upon a successful call, this value is automatically genererated. This new evidence set for the payment dispute includes the evidence file(s) that were passed in to the <strong>fileId</strong> array in the request payload. The <strong>evidenceId</strong> value will be needed if the seller wishes to add to the evidence set by using the <strong>updateEvidence</strong> method, or if they want to retrieve a specific evidence file within the evidence set by using the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-payment_dispute-fetchevidencecontent" target="_blank">fetchEvidenceContent</a> method.
+     * The value returned in this field is the unique identifier of the newly-created evidence set. Upon a successful method, this value is automatically generated. This new evidence set for the payment dispute includes the evidence file(s) that were passed in to the <strong>fileId</strong> array in the request payload. The <strong>evidenceId</strong> value will be needed if the seller wishes to add to the evidence set by using the <strong>updateEvidence</strong> method, or if they want to retrieve a specific evidence file within the evidence set by using the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-payment_dispute-fetchevidencecontent" target="_blank">fetchEvidenceContent</a> method.
      */
     evidenceId: string;
 };
@@ -122,7 +122,7 @@ export type Amount = {
      */
     convertedFromValue?: string;
     /**
-     * A three-letter <a href="https://www.iso.org/iso-4217-currency-codes.html" title="https://www.iso.org " target="_blank">ISO 4217</a> code that indicates the currency of the amount in the <strong>value</strong> field. If currency conversion/localization is required, this is the post-conversion currency of the amount in the <strong>value</strong> field.<br><br><strong>Default:</strong> The default currency with be that of the eBay marketplace that hosts the listing.
+     * A three-letter <a href="https://www.iso.org/iso-4217-currency-codes.html" title="https://www.iso.org " target="_blank">ISO 4217</a> code that indicates the currency of the amount in the <strong>value</strong> field. If currency conversion/localization is required, this is the post-conversion currency of the amount in the <strong>value</strong> field.<br><br><strong>Default:</strong> The default currency will be that of the eBay marketplace that hosts the listing.
      */
     currency: CurrencyCodeEnum;
     /**
@@ -132,19 +132,19 @@ export type Amount = {
 };
 
 /**
- * This type contains information about a sales promotion that is applied to a line item.
+ * This type contains information about a seller-created discount that is applied to a line item.
  */
 export type AppliedPromotion = {
     /**
-     * A description of the applied sales promotion.
+     * A description of the seller-created discount .
      */
     description?: string;
     /**
-     * The monetary amount of the sales promotion.
+     * The monetary amount of the discount that the buyer will receive.
      */
     discountAmount?: Amount;
     /**
-     * An eBay-generated unique identifier of the sales promotion.<br><br> Multiple types of sales promotions are available to eBay Store owners, including order size/volume discounts, shipping discounts, special coupons, and price markdowns. Sales promotions can be managed through the Marketing tab of Seller Hub in My eBay or by using the Marketing API's <strong>createItemPromotion</strong> method.
+     * An eBay-generated unique identifier of the seller-created discount.<br><br> Multiple types of discounts are available to eBay sellers, including order size/volume discounts, shipping discounts, special coupons, and price markdowns. Discounts can be managed through the Marketing tab of Seller Hub in My eBay or by using the Marketing API's <strong>createItemPromotion</strong> method.
      */
     promotionId?: string;
 };
@@ -166,7 +166,7 @@ export type AppointmentDetails = {
      */
     appointmentStatus?: AppointmentStatusEnum;
     /**
-     * The type of appointment. <code>MACRO</code> appointments only have a start time (not bounded with end time). <code>TIME_SLOT</code> appointments have a period (both start time and end time). Required for tire installation.
+     * The type of appointment. <code>MACRO</code> appointments only have a start time (not bounded with end time). <code>TIME_SLOT</code> appointments have a period (both start time and end time).
      */
     appointmentType?: AppointmentTypeEnum;
     /**
@@ -213,7 +213,7 @@ export type Buyer = {
      */
     buyerRegistrationAddress: ExtendedContact;
     /**
-     * This container consists of address information that can be used by sellers for tax purpose.<br><br><span class="tablenote"><strong>Note:</strong> When using the eBay vault program, if an item is shipped to a vault, the tax address will be the vault address.</span>
+     * This container consists of address information that can be used by sellers for tax purposes.<br><br><span class="tablenote"><strong>Note:</strong> If an item is shipped to the PSA Vault, the tax address will be the address of the PSA Vault.</span>
      */
     taxAddress: TaxAddress;
     /**
@@ -224,10 +224,6 @@ export type Buyer = {
      * The buyer's eBay user ID.<br><br><span class="tablenote"><strong>Note:</strong> Effective September 26, 2025, select developers will no longer receive username data for U.S. users through this field. Instead, an immutable user ID will be returned in its place. For more information, please refer to <a href="/api-docs/static/data-handling-update.html" target="_blank">Data Handling Compliance</a>.</span>
      */
     username: string;
-    /**
-     * The external identifiers associated with the buyer.
-     */
-    externalIds?: Array<ExternalId>;
 };
 
 /**
@@ -251,7 +247,7 @@ export type CancelRequest = {
      */
     cancelRequestedDate?: string;
     /**
-     * This string vlaue is the unique identifier of the order cancellation request. This field is returned for each cancellation request.
+     * This string value is the unique identifier of the order cancellation request. This field is returned for each cancellation request.
      */
     cancelRequestId?: string;
     /**
@@ -266,7 +262,7 @@ export type CancelRequest = {
 export type CancelRequestStateEnum = 'COMPLETED' | 'REJECTED' | 'REQUESTED';
 
 /**
- * This enumerated type contains a list of the states that can apply to an order with regard to cancellation. | - **CANCELED**: This value indicates the order has been cancelled. - **IN_PROGRESS**: This value indicated that one or more cancellation requests have been made against the order. - **NONE_REQUESTED**: This value indicates that no cancellation requests have been made against the order.
+ * This enumerated type contains a list of the states that can apply to an order with regard to cancellation. | - **CANCELED**: This value indicates the order has been cancelled. - **IN_PROGRESS**: This value indicates that one or more cancellation requests have been made against the order. - **NONE_REQUESTED**: This value indicates that no cancellation requests have been made against the order.
  */
 export type CancelStateEnum = 'CANCELED' | 'IN_PROGRESS' | 'NONE_REQUESTED';
 
@@ -279,7 +275,7 @@ export type CancelStatus = {
      */
     cancelledDate?: string;
     /**
-     * This array contains details of one or more buyer requests to cancel the order. <br><br><strong>For the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-order-getorders" target="_blank">getOrders</a> call:</strong>  This array is returned but is always empty.<br><br><strong>For the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-order-getorder" target="_blank">getOrder</a> call:</strong> This array is returned fully populated with information about any cancellation requests.
+     * This array contains details of one or more buyer requests to cancel the order. <br><br><strong>For the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-order-getorders" target="_blank">getOrders</a> method:</strong>  This array is returned but is always empty.<br><br><strong>For the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-order-getorder" target="_blank">getOrder</a> method:</strong> This array is returned fully populated with information about any cancellation requests.
      */
     cancelRequests?: Array<CancelRequest>;
     /**
@@ -308,7 +304,7 @@ export type Charge = {
 export type ChargeTypeEnum = 'BUYER_PROTECTION';
 
 /**
- * This enumerated type defines the collection methods that are used to collect either 'Collect and Remit' sales tax in the US, or 'Good and Services' tax in Australia and New Zealand.<br><br><span class="tablenote"><strong>Note:</strong> Although the <strong>collectionMethod</strong> field is returned for all orders subject to 'Collect and Remit' tax, the <strong>collectionMethod</strong> field and the <strong>CollectionMethodEnum</strong> type are not currently of any practical use, although this field may have use in the future. If and when the logic of this field is changed, this note will be updated and a note will also be added to the Release Notes.</span> | - **INVOICE**: This enumeration value is for future use only and will not currently be returned in the <strong>collectionMethod</strong> field. - **NET**: This enumeration value is always returned in the <strong>collectionMethod</strong> field for 'Collect and Remit' taxes, but the <strong>collectionMethod</strong> field is currently for future use.
+ * This enumerated type defines the collection methods that are used to collect either 'Collect and Remit' sales tax in the US, or 'Goods and Services' tax in Australia and New Zealand.<br><br><span class="tablenote"><strong>Note:</strong> Although the <strong>collectionMethod</strong> field is returned for all orders subject to 'Collect and Remit' tax, the <strong>collectionMethod</strong> field and the <strong>CollectionMethodEnum</strong> type are not currently of any practical use, although this field may have use in the future. If and when the logic of this field is changed, this note will be updated and a note will also be added to the Release Notes.</span> | - **INVOICE**: This enumeration value is for future use only and will not currently be returned in the <strong>collectionMethod</strong> field. - **NET**: This enumeration value is always returned in the <strong>collectionMethod</strong> field for 'Collect and Remit' taxes, but the <strong>collectionMethod</strong> field is currently for future use.
  */
 export type CollectionMethodEnum = 'INVOICE' | 'NET';
 
@@ -349,7 +345,7 @@ export type DeliveryCost = {
      */
     discountAmount?: Amount;
     /**
-     * The amount of any handing cost that has been applied to the line item. This container is returned only if a handling cost applies to the line item.
+     * The amount of any handling cost that has been applied to the line item. This container is returned only if a handling cost applies to the line item.
      */
     handlingCost?: Amount;
     /**
@@ -361,7 +357,7 @@ export type DeliveryCost = {
      */
     shippingCost: Amount;
     /**
-     * This field shows the fee due to eBay's international shipping provider for a line item that is being shipped through the Global Shipping Program.<br><br>This container is only returned for line items being shipped internationally through the Global Shipping Program, which is currently only supported in the US and UK marketplaces.<br><br><span class="tablenote"><strong>Note:</strong> The value returned for this field will always be <code>0.0</code> for line items sold in the UK marketplace.</span>
+     * This field shows the fee due to eBay's international shipping partner for a line item that is being shipped through the eBay International Shipping (eIS) program.<br><br>This container is only returned for line items being shipped internationally through the eIS program, which is available for eligible sellers in the US, CA, UK, and DE.
      */
     shippingIntermediationFee?: Amount;
 };
@@ -431,12 +427,12 @@ export type DisputeEvidence = {
 };
 
 /**
- * This enumerated type defines the possible reasons why a buyer may open up a payment dispute against a seller. | - **TRANSACTION_ISSUE**: This enumeration value may be returned if a buyer opened a payment dispute against the seller, but eBay cannot determine the exact reason why the payment dispute was opened. - **FRAUD**: This enumeration value indicates that the payment dispute was opened because the buyer did not recognize the transaction. - **ITEM_NOT_RECEIVED**: This enumeration value indicates that the payment dispute was opened because the buyer has paid for the order, but has yet to recieve the item. - **SIGNIFICANTLY_NOT_AS_DESCRIBED**: This enumeration value indicates that the payment dispute was opened because the buyer claims that the received item is 'Significantly Not As Described' (aka SNAD case). Note: If the Dispute Reason is SIGNIFICANTLY_NOT_AS_DESCRIBED, returnAddress is required when contesting a payment dispute. - **CREDIT_NOT_PROCESSED**: This enumeration value indicates that the payment dispute was opened because the buyer has yet to receive the expected refund. - **COUNTERFEIT**: This enumeration value indicates that the payment dispute was opened due to a possible counterfeit or inauthentic item. - **DUPLICATE_AMOUNT**: This enumeration value indicates that the payment dispute was opened because the buyer was charged twice. - **INCORRECT_AMOUNT**: This enumeration value indicates that the payment dispute was opened due to the buyer being charged an incorrect amount. - **CANCELLATION**: This enumeration value indicates that the payment dispute was opened because the order was cancelled but a refund has yet to be issued. - **RETURN_REFUND_NOT_PROCESSED**: This enumeration value indicates that the payment dispute was opened because the buyer returned an item, but the seller has yet to issue a refund. - **AUTHORIZATION_FAILED**: This enumeration value indicates that the payment dispute was opened because the required authorization for the payment failed.
+ * This enumerated type defines the possible reasons why a buyer may open up a payment dispute against a seller. | - **TRANSACTION_ISSUE**: This enumeration value may be returned if a buyer opened a payment dispute against the seller, but eBay cannot determine the exact reason why the payment dispute was opened. - **FRAUD**: This enumeration value indicates that the payment dispute was opened because the buyer did not recognize the transaction. - **ITEM_NOT_RECEIVED**: This enumeration value indicates that the payment dispute was opened because the buyer has paid for the order, but has yet to receive the item. - **SIGNIFICANTLY_NOT_AS_DESCRIBED**: This enumeration value indicates that the payment dispute was opened because the buyer claims that the received item is 'Significantly Not As Described' (aka SNAD case). Note: If the Dispute Reason is SIGNIFICANTLY_NOT_AS_DESCRIBED, returnAddress is required when contesting a payment dispute. - **CREDIT_NOT_PROCESSED**: This enumeration value indicates that the payment dispute was opened because the buyer has yet to receive the expected refund. - **COUNTERFEIT**: This enumeration value indicates that the payment dispute was opened due to a possible counterfeit or inauthentic item. - **DUPLICATE_AMOUNT**: This enumeration value indicates that the payment dispute was opened because the buyer was charged twice. - **INCORRECT_AMOUNT**: This enumeration value indicates that the payment dispute was opened due to the buyer being charged an incorrect amount. - **CANCELLATION**: This enumeration value indicates that the payment dispute was opened because the order was cancelled but a refund has yet to be issued. - **RETURN_REFUND_NOT_PROCESSED**: This enumeration value indicates that the payment dispute was opened because the buyer returned an item, but the seller has yet to issue a refund. - **AUTHORIZATION_FAILED**: This enumeration value indicates that the payment dispute was opened because the required authorization for the payment failed.
  */
 export type DisputeReasonEnum = 'TRANSACTION_ISSUE' | 'FRAUD' | 'ITEM_NOT_RECEIVED' | 'SIGNIFICANTLY_NOT_AS_DESCRIBED' | 'CREDIT_NOT_PROCESSED' | 'COUNTERFEIT' | 'DUPLICATE_AMOUNT' | 'INCORRECT_AMOUNT' | 'CANCELLATION' | 'RETURN_REFUND_NOT_PROCESSED' | 'AUTHORIZATION_FAILED';
 
 /**
- * This enumeration type defines the different states of a payment dispute. | - **OPEN**: This enumeration value indicates the payment dispute is open, but there is no action required by the seller at the present time. - **ACTION_NEEDED**: This enumeration value indicates the payment dispute is open, and the seller is required to take action at the present time. The seller's choices for action are returned in the <strong>availableChoices</strong> array of the <strong>getPaymentDispute</strong> response. The seller should respond by the date/time specified in the <strong>respondByDate</strong> field in the <strong>getPaymentDispute</strong> response. - **CLOSED**: This enumeration value indicates the payment dispute is closed. The reason for the closure of the payment dispute can be viewed in the <strong>resolution.reasonForClosure</strong> field of the <strong>getPaymentDispute</strong> response, and closure date can be found in the <strong>closedDate/<strong> field of the </strong>getPaymentDispute<strong> response.
+ * This enumeration type defines the different states of a payment dispute. | - **OPEN**: This enumeration value indicates the payment dispute is open, but there is no action required by the seller at the present time. - **ACTION_NEEDED**: This enumeration value indicates the payment dispute is open, and the seller is required to take action at the present time. The seller's choices for action are returned in the <strong>availableChoices</strong> array of the <strong>getPaymentDispute</strong> response. The seller should respond by the date/time specified in the <strong>respondByDate</strong> field in the <strong>getPaymentDispute</strong> response. - **CLOSED**: This enumeration value indicates the payment dispute is closed. The reason for the closure of the payment dispute can be viewed in the <strong>resolution.reasonForClosure</strong> field of the <strong>getPaymentDispute</strong> response, and the closure date can be found in the <strong>closedDate/<strong> field of the </strong>getPaymentDispute<strong> response.
  */
 export type DisputeStateEnum = 'OPEN' | 'ACTION_NEEDED' | 'CLOSED';
 
@@ -445,7 +441,7 @@ export type DisputeStateEnum = 'OPEN' | 'ACTION_NEEDED' | 'CLOSED';
  */
 export type DisputeSummaryResponse = {
     /**
-     * The URI of the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-payment_dispute-getpaymentdisputesummaries" target="_blank ">getPaymentDisputeSummaries</a> call request that produced the current page of the result set.
+     * The URI of the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-payment_dispute-getpaymentdisputesummaries" target="_blank ">getPaymentDisputeSummaries</a> method request that produced the current page of the result set.
      */
     href?: string;
     /**
@@ -555,160 +551,62 @@ export type EbayTaxReference = {
 };
 
 /**
- * This enumeration type specifies which <strong>EbayVaultProgram</strong> has been selected for an order. | - **SELLER_TO_VAULT**: This enumeration type indicates that the seller will ship the order to an authenticator. When using this program, <strong>fulfillmentInstructionsType</strong> will be set to <code>SHIP_TO</code> and the order will be shipped to the authenticator's shipping address. - **VAULT_TO_VAULT**: This enumeration type indicates that eBay will ship the order from an eBay vault to the buyer's vault. - **VAULT_TO_BUYER**: This enumeration type indicates that eBay will ship the order from an eBay vault to the shipping address provided by the buyer.
+ * This enumeration type contains the types of fulfillments that are supported for orders going to or from a PSA Vault (formerly called eBay Vault) location. | - **SELLER_TO_VAULT**: This enumeration type indicates that the seller will ship the order to the PSA Vault location. The <strong>fulfillmentInstructionsType</strong> field will show <code>SHIP_TO</code> as the value and the order will be shipped to the PSA Vault location. - **VAULT_TO_VAULT**: This enumeration type indicates that the item will remain in the PSA Vault, but will move from the seller's vault to the buyer's vault. - **VAULT_TO_BUYER**: This enumeration type indicates that eBay will ship the order from the PSA Vault location to the buyer's shipping address.
  */
 export type EbayVaultFulfillmentTypeEnum = 'SELLER_TO_VAULT' | 'VAULT_TO_VAULT' | 'VAULT_TO_BUYER';
 
 /**
- * This type contains details on the fulfillment type.
+ * This type contains details on the PSA Vault (formerly called eBay Vault) fulfillment type.
  */
 export type EbayVaultProgram = {
     /**
-     * This field specifies how an eBay vault order will be fulfilled. Supported options are:<ul><li><strong>Seller to Vault</strong>: The order will be shipped by the seller to an authenticator.</li><li><strong>Vault to Vault</strong>: The order will be shipped from an eBay vault to the buyer's vault.</li><li><strong>Vault to Buyer</strong>: The order will be shipped from an eBay vault to the buyer's shipping address.</li></ul>
+     * This field specifies how a PSA Vault order will be fulfilled. See the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-order-getorders.ebayvaultfulfillmenttypeenum" target="_blank ">EbayVaultFulfillmentTypeEnum</a> type for the descriptions of each of the fulfillment types.
      */
     fulfillmentType?: EbayVaultFulfillmentTypeEnum;
 };
 
 /**
- * This type defines the fields that can be returned in an error.
- */
-export type Error = {
-    /**
-     * Identifies the type of erro.
-     */
-    category?: string;
-    /**
-     * Name for the primary system where the error occurred. This is relevant for application errors.
-     */
-    domain?: string;
-    /**
-     * A unique number to identify the error.
-     */
-    errorId?: number;
-    /**
-     * An array of request elements most closely associated to the error.
-     */
-    inputRefIds?: Array<string>;
-    /**
-     * A more detailed explanation of the error.
-     */
-    longMessage?: string;
-    /**
-     * Information on how to correct the problem, in the end user's terms and language where applicable.
-     */
-    message?: string;
-    /**
-     * An array of request elements most closely associated to the error.
-     */
-    outputRefIds?: Array<string>;
-    /**
-     * An array of name/value pairs that describe details the error condition. These are useful when multiple errors are returned.
-     */
-    parameters?: Array<ErrorParameter>;
-    /**
-     * Further helps indicate which subsystem the error is coming from. System subcategories include: Initialization, Serialization, Security, Monitoring, Rate Limiting, etc.
-     */
-    subdomain?: string;
-};
-
-/**
- * This type contains an error or warning related to a call request.
- */
-export type ErrorDetailV3 = {
-    /**
-     * The context or source of this error or warning.
-     */
-    category?: string;
-    /**
-     * The name of the domain containing the service or application. For example, <code>sell</code> is a domain.
-     */
-    domain?: string;
-    /**
-     * A positive integer that uniquely identifies the specific error condition that occurred. Your application can use these values as error code identifiers in your customized error-handling algorithms.
-     */
-    errorId?: number;
-    /**
-     * A list of one or more specific request elements (if any) associated with the error or warning. The format of these strings depends on the request payload format. For JSON, use JSONPath notation.
-     */
-    inputRefIds?: Array<string>;
-    /**
-     * An expanded version of the <strong>message</strong> field. <br><br><strong>Maximum length:</strong> 200 characters
-     */
-    longMessage?: string;
-    /**
-     * A message about the error or warning which is device agnostic and readable by end users and application developers. It explains what the error or warning is, and how to fix it (in a general sense). If applicable, the value is localized to the end user's requested locale. <br><br><strong>Maximum length:</strong> 50 characters
-     */
-    message?: string;
-    /**
-     * A list of one or more specific response elements (if any) associated with the error or warning. The format of these strings depends on the request payload format. For JSON, use JSONPath notation.
-     */
-    outputRefIds?: Array<string>;
-    /**
-     * Contains a list of name-value pairs that provide additional information concerning this error or warning. Each item in the list is an input parameter that contributed to the error or warning condition.
-     */
-    parameters?: Array<ErrorParameterV3>;
-    /**
-     * The name of the domain's subsystem or subdivision. For example, <code>fulfillment</code> is a subdomain in the <code>sell</code> domain.
-     */
-    subdomain?: string;
-};
-
-/**
- * Used to specify information relevant to the end user/client.
+ * This type is used to identify an entity that caused or was a part of the error. An example of this would be an invalid eBay category ID for an operation that supports an eBay category ID as a path or query parameter.
  */
 export type ErrorParameter = {
     /**
-     * The object of the error.
+     * The type of entity associated with the error/warning.
      */
     name?: string;
     /**
-     * The value of the object.
+     * The corresponding value of the entity associated with the error/warning.
      */
     value?: string;
 };
 
 /**
- * This type contains the name and value of an input parameter that contributed to a specific error or warning condition.
- */
-export type ErrorParameterV3 = {
-    /**
-     * This is the name of input field that caused an issue with the call request.
-     */
-    name?: string;
-    /**
-     * This is the actual value that was passed in for the element specified in the <strong>name</strong> field.
-     */
-    value?: string;
-};
-
-/**
- * This type is used by the <strong>evidenceRequests</strong> array that is returned in the <strong>getPaymentDispute</strong> response if one or more evidential documents are being requested to help resolve the payment dispute.
+ * This type is used by the <strong>evidenceRequests</strong> array that is returned in the <strong>getPaymentDispute</strong> response if one or more evidential files are being requested from the seller to help resolve the payment dispute.
  */
 export type EvidenceRequest = {
     /**
-     * Unique identifier of the evidential file set. Potentially, each evidential file set can have more than one file, that is why there is this file set identifier, and then an identifier for each file within this file set.
+     * The unique identifier of the evidential file set. This field is only returned if an evidential file set exists for the payment dispute, and now an additional evidence file is being requested to be added to that same evidential file set.
      */
     evidenceId?: string;
     /**
-     * This enumeration value shows the type of evidential document provided.
+     * This enumeration value shows the type of evidential document that is being requested from the seller.
      */
     evidenceType?: EvidenceTypeEnum;
     /**
-     * This array shows one or more order line items associated with the evidential document that has been provided.
+     * This array shows one or more order line items for which the requested evidence file is needed.
      */
     lineItems?: Array<OrderLineItems>;
     /**
-     * The timestamp in this field shows the date/time when eBay requested the evidential document from the seller in response to a payment dispute. <br><br>The timestamps returned here use the <a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> 24-hour date and time format, and the time zone used is Universal Coordinated Time (UTC), also known as Greenwich Mean Time (GMT), or Zulu. The ISO 8601 format looks like this: <em>yyyy-MM-ddThh:mm.ss.sssZ</em>. An example would be <code>2019-08-04T19:09:02.768Z</code>.
+     * The timestamp in this field shows the date/time when eBay requested the evidential file from the seller in response to a payment dispute. <br><br>The timestamps returned here use the <a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> 24-hour date and time format, and the time zone used is Universal Coordinated Time (UTC), also known as Greenwich Mean Time (GMT), or Zulu. The ISO 8601 format looks like this: <em>yyyy-MM-ddThh:mm.ss.sssZ</em>. An example would be <code>2019-08-04T19:09:02.768Z</code>.
      */
     requestDate?: string;
     /**
-     * The timestamp in this field shows the date/time when the seller is expected to provide a requested evidential document to eBay.  <br><br>The timestamps returned here use the <a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> 24-hour date and time format, and the time zone used is Universal Coordinated Time (UTC), also known as Greenwich Mean Time (GMT), or Zulu. The ISO 8601 format looks like this: <em>yyyy-MM-ddThh:mm.ss.sssZ</em>. An example would be <code>2019-08-04T19:09:02.768Z</code>.
+     * The timestamp in this field shows the date/time when the seller is expected to provide the requested evidential file to eBay.  <br><br>The timestamps returned here use the <a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> 24-hour date and time format, and the time zone used is Universal Coordinated Time (UTC), also known as Greenwich Mean Time (GMT), or Zulu. The ISO 8601 format looks like this: <em>yyyy-MM-ddThh:mm.ss.sssZ</em>. An example would be <code>2019-08-04T19:09:02.768Z</code>.
      */
     respondByDate?: string;
 };
 
 /**
- * This enumeration type defines the different types of evidential documentation. | - **PROOF_OF_DELIVERY**: <strong>Important!</strong> This enum value is currently not supported for adding shipment tracking information for proof of delivery. Instead, use the createShippingFulfillment method to provide shipment tracking information evidence for a dispute.<br>This enumeration value indicates that the evidential documentation is for proof of order delivery. An example is shipment tracking information from a shipping carrier. A PROOF_OF_DELIVERY document might be needed if the buyer initiated the payment dispute for not receiving the item. - **PROOF_OF_AUTHENTICITY**: This enumeration value indicates that the evidential documentation is for proof of item authenticity. A PROOF_OF_AUTHENTICITY document/image might be needed if the buyer initiated the payment dispute due to suspecting that the item may be counterfeit. - **PROOF_OF_ITEM_AS_DESCRIBED**: This enumeration value indicates that the evidential documentation is to show that the item is as described. This document may be a photo. A PROOF_OF_ITEM_AS_DESCRIBED document might be needed if the buyer initiated the payment dispute because they thought the item was not as subscribed. - **PROOF_OF_CREDIT_NOT_DUE**: This enumeration value indicates that the evidential documentation is for proof of credit not due. A PROOF_OF_CREDIT_NOT_DUE document/image might be needed if the buyer initiated the payment dispute due to expecting a credit. - **PROOF_OF_RETURN_NOT_RECEIVED**: This enumeration value indicates that the evidential documentation is for proof that a return item has not been received by the seller, so a refund has not yet been issued. - **PROOF_OF_DELIVERY_AS_FILE**: This enumeration value indicates that the evidential documentation is a file that is proof of order delivery. - **PROOF_OF_DELIVERY_SIGNATURE**: This enumeration value indicates that the evidential documentation is a delivery signature file. - **PROOF_OF_PICKUP**: This enumeration value indicates that the evidential documentation is for buy online, pick up in store. - **OPTIONAL_SUPPORTING_DOCUMENTS**: This enumeration value indicates that the evidential documentation is optional.
+ * This enumeration type defines the different types of evidential documentation. | - **PROOF_OF_DELIVERY**: <strong>Important!</strong> This enum value is currently not supported for adding shipment tracking information for proof of delivery. Instead, use the createShippingFulfillment method to provide shipment tracking information evidence for a dispute.<br>This enumeration value indicates that the evidential documentation is for proof of order delivery. An example is shipment tracking information from a shipping carrier. A PROOF_OF_DELIVERY document might be needed if the buyer initiated the payment dispute for not receiving the item. - **PROOF_OF_AUTHENTICITY**: This enumeration value indicates that the evidential documentation is for proof of item authenticity. A PROOF_OF_AUTHENTICITY document/image might be needed if the buyer initiated the payment dispute due to suspecting that the item may be counterfeit. - **PROOF_OF_ITEM_AS_DESCRIBED**: This enumeration value indicates that the evidential documentation is to show that the item is as described. This document may be a photo. A PROOF_OF_ITEM_AS_DESCRIBED document might be needed if the buyer initiated the payment dispute because they thought the item was not as described. - **PROOF_OF_CREDIT_NOT_DUE**: This enumeration value indicates that the evidential documentation is for proof of credit not due. A PROOF_OF_CREDIT_NOT_DUE document/image might be needed if the buyer initiated the payment dispute due to expecting a credit. - **PROOF_OF_RETURN_NOT_RECEIVED**: This enumeration value indicates that the evidential documentation is for proof that a return item has not been received by the seller, so a refund has not yet been issued. - **PROOF_OF_DELIVERY_AS_FILE**: This enumeration value indicates that the evidential documentation is a file that is proof of order delivery. - **PROOF_OF_DELIVERY_SIGNATURE**: This enumeration value indicates that the evidential documentation is a delivery signature file. - **PROOF_OF_PICKUP**: This enumeration value indicates that the evidential documentation is for buy online, pick up in store. - **OPTIONAL_SUPPORTING_DOCUMENTS**: This enumeration value indicates that the evidential documentation is optional.
  */
 export type EvidenceTypeEnum = 'PROOF_OF_DELIVERY' | 'PROOF_OF_AUTHENTICITY' | 'PROOF_OF_ITEM_AS_DESCRIBED' | 'PROOF_OF_CREDIT_NOT_DUE' | 'PROOF_OF_RETURN_NOT_RECEIVED' | 'PROOF_OF_DELIVERY_AS_FILE' | 'PROOF_OF_DELIVERY_SIGNATURE' | 'PROOF_OF_PICKUP' | 'OPTIONAL_SUPPORTING_DOCUMENTS';
 
@@ -725,7 +623,7 @@ export type ExtendedContact = {
      */
     contactAddress: Address;
     /**
-     * This field contains the email address of the buyer. This address will be returned for up to 14 days from order creation. If an order is more than 14 days old, no address is returned.<br><br><span class="tablenote"> <strong>Note:</strong> If returned, this field contains the email address of the buyer, even for Global Shipping Program shipments.<br><br>The <strong>email</strong> will not be returned for any order that is more than 90 days old.</span>
+     * This field contains the email address of the buyer. This address will be returned for up to 14 days from order creation. If an order is more than 14 days old, no email address is returned.
      */
     email?: string;
     /**
@@ -739,7 +637,7 @@ export type ExtendedContact = {
 };
 
 /**
- * This type contains information about any special fees charged to the buyer, such as a Electronic Waste Recycling Fee, or a Tire Recycling Fee.
+ * This type contains information about any special fees charged to the buyer, such as an Electronic Waste Recycling Fee, or a Tire Recycling Fee.
  */
 export type Fee = {
     /**
@@ -747,13 +645,13 @@ export type Fee = {
      */
     amount?: Amount;
     /**
-     * An explanation of the special fee charged to the buyer, such as a Electronic Waste Recycling Fee, or a Tire Recycling Fee. This field is always returned for each fee that is returned under the <strong>fee</strong> container.
+     * An explanation of the special fee charged to the buyer, such as an Electronic Waste Recycling Fee, or a Tire Recycling Fee. This field is always returned for each fee that is returned under the <strong>fee</strong> container.
      */
     description?: string;
 };
 
 /**
- * This type is used to store the unique identifier of an evidence file. Evidence files are used by seller to contest a payment dispute.
+ * This type is used to store the unique identifier of an evidence file. Evidence files are used by the seller to contest or address a payment dispute.
  */
 export type FileEvidence = {
     /**
@@ -771,7 +669,7 @@ export type FileInfo = {
      */
     fileId?: string;
     /**
-     * The type of file uploaded. Supported file extensions are .JPEG, .JPG, and .PNG., and maximum file size allowed is 1.5 MB.
+     * The type of file uploaded. Supported file extensions are .JPEG, .JPG, and .PNG, and the maximum file size allowed is 1.5 MB.
      */
     fileType?: string;
     /**
@@ -779,13 +677,13 @@ export type FileInfo = {
      */
     name?: string;
     /**
-     * The timestamp in this field shows the date/time when the seller uploaded the evidential document to eBay. <br><br>The timestamps returned here use the <a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> 24-hour date and time format, and the time zone used is Universal Coordinated Time (UTC), also known as Greenwich Mean Time (GMT), or Zulu. The ISO 8601 format looks like this: <em>yyyy-MM-ddThh:mm.ss.sssZ</em>. An example would be <code>2019-08-04T19:09:02.768Z</code>.
+     * The timestamp in this field shows the date/time when the seller uploaded the evidential file to eBay. <br><br>The timestamps returned here use the <a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> 24-hour date and time format, and the time zone used is Universal Coordinated Time (UTC), also known as Greenwich Mean Time (GMT), or Zulu. The ISO 8601 format looks like this: <em>yyyy-MM-ddThh:mm.ss.sssZ</em>. An example would be <code>2019-08-04T19:09:02.768Z</code>.
      */
     uploadedDate?: string;
 };
 
 /**
- * This type contains the criteria for narrowing down the collection of orders that will be returned by the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-order-getorders" target="_blank">getOrders</a> call.<br><br><span class="tablenote"><strong>Note:</strong> The <strong>FilterField</strong> type provides the underlying data structure for the <strong>filter</strong> parameter for orders returned by a search, which combines the <strong>field</strong>, <strong>range</strong>, <strong>set</strong>, and <strong>value</strong> fields in a single string. However, this type is not used directly in the call.</span>
+ * This type contains the criteria for narrowing down the collection of orders that will be returned by the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-order-getorders" target="_blank">getOrders</a> method.<br><br><span class="tablenote"><strong>Note:</strong> The <strong>FilterField</strong> type provides the underlying data structure for the <strong>filter</strong> parameter for orders returned by a search, which combines the <strong>field</strong>, <strong>range</strong>, <strong>set</strong>, and <strong>value</strong> fields in a single string. However, this type is not used directly in the method.</span>
  */
 export type FilterField = {
     /**
@@ -807,7 +705,7 @@ export type FilterField = {
 };
 
 /**
- * This enumerated type defines the type of fulfillment plan for the seller. | - **SHIP_TO**: Seller ships the item to the buyer's address. - **PREPARE_FOR_PICKUP**: Seller prepares the item for in-store pickup by the buyer. - **DIGITAL**: Item is a digital good delivered electronically (no shipping required). - **SELLER_DEFINED**: Seller handles fulfillment in a seller-defined custom way. - **FULFILLED_BY_EBAY**: eBay handles fulfillment on behalf of the seller.
+ * This enumerated type defines the type of fulfillment plan for the seller. | - **SHIP_TO**: This enumeration value indicates that the seller needs to ship the item either directly to the buyer, to the shipping partner handling international shipping, to the Authenticity Guarantee partner, or to the PSA Vault. - **PREPARE_FOR_PICKUP**: This enumeration value indicates that the seller needs to prepare the item for pickup in the buyer's selected store. - **DIGITAL**: This enumeration value indicates that the item is a digital good that is delivered electronically (through email or by a downloadable link). - **SELLER_DEFINED**: This enumeration value indicates that the fulfillment is seller-defined. - **FULFILLED_BY_EBAY**: This enumeration value indicates that eBay handles fulfillment on behalf of the seller.
  */
 export type FulfillmentInstructionsType = 'SHIP_TO' | 'PREPARE_FOR_PICKUP' | 'DIGITAL' | 'SELLER_DEFINED' | 'FULFILLED_BY_EBAY';
 
@@ -820,15 +718,15 @@ export type FulfillmentStartInstruction = {
      */
     appointment?: AppointmentDetails;
     /**
-     * This field is reserved for internal or future use. <!-- Destination time zone. This is time zone id from Olson database. Example: America/Los_Angeles. Delivery dates are calculated relative to this time zone. -->
+     * This field is reserved for internal or future use.
      */
     destinationTimeZone?: string;
     /**
-     * This field is only returned if its value is <code>true</code> and indicates that the fulfillment will be shipped via eBay's Global Shipping Program, eBay International Shipping, or the Authenticity Guarantee service program. <br><br>For more information, see the <a href="https://www.ebay.com/help/selling/shipping-items/setting-shipping-options/global-shipping-program?id=4646 " target="_blank">Global Shipping Program</a> help topic.
+     * This field is only returned if its value is <code>true</code> and indicates that the order will be shipped to the buyer by the eBay International Shipping partner, by the Authenticity Guarantee partner, or by the PSA Vault partner.
      */
     ebaySupportedFulfillment?: boolean;
     /**
-     * This container is only returned if the value of <strong>ebaySupportedFulfillment</strong> field is <code>true</code>. <br><br>This is the final destination address for a Global Shipping Program shipment or an eBay International Shipping shipment, which is usually the recipient's home. Sellers should not ship directly to this address; instead they should ship this package to their international shipping provider's domestic warehouse. The international shipping provider is responsible for delivery to the final destination address.<br><br>For more information, see <a href="/api-docs/user-guides/static/trading-user-guide/global-shipping-addressing.html" target="_blank">Addressing Shipments</a>.<p> <span class="tablenote"><strong>Note:</strong> For Authenticity Guarantee program shipment, this is the address of the authenticator's warehouse. The authenticator is responsible for delivery to the buyer shipping address.</span></p>
+     * This container is only returned if the value of <strong>ebaySupportedFulfillment</strong> field is <code>true</code>. <br><br>This is the final destination address for an eBay International Shipping shipment, which is usually the buyer's home. Sellers should not ship directly to this address; instead they should ship this package to their international shipping provider's domestic warehouse. The international shipping provider is responsible for delivery to the final destination address.<p> <span class="tablenote"><strong>Note:</strong> For Authenticity Guarantee program shipment, this is the address of the authenticator's warehouse. The authenticator is responsible for delivery to the buyer's shipping address.</span></p>
      */
     finalDestinationAddress?: Address;
     /**
@@ -836,7 +734,7 @@ export type FulfillmentStartInstruction = {
      */
     fulfillmentInstructionsType: FulfillmentInstructionsType;
     /**
-     * This is the estimated latest date that the fulfillment will be completed. This timestamp is in <a href="https://www.iso.org/iso-8601-date-and-time-format.html " title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> format, which uses the 24-hour Universal Coordinated Time (UTC) clock. This field is not returned ifthe value of the <strong>fulfillmentInstructionsType</strong> field is <code>DIGITAL</code> or <code>PREPARE_FOR_PICKUP</code>.  <br><br><strong>Format:</strong> <code>[YYYY]-[MM]-[DD]T[hh]:[mm]:[ss].[sss]Z</code> <br><strong>Example:</strong> <code>2015-08-04T19:09:02.768Z</code>
+     * This is the estimated latest date that the fulfillment will be completed. This timestamp is in <a href="https://www.iso.org/iso-8601-date-and-time-format.html " title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> format, which uses the 24-hour Universal Coordinated Time (UTC) clock. This field is not returned if the value of the <strong>fulfillmentInstructionsType</strong> field is <code>DIGITAL</code> or <code>PREPARE_FOR_PICKUP</code>.  <br><br><strong>Format:</strong> <code>[YYYY]-[MM]-[DD]T[hh]:[mm]:[ss].[sss]Z</code> <br><strong>Example:</strong> <code>2015-08-04T19:09:02.768Z</code>
      */
     maxEstimatedDeliveryDate?: string;
     /**
@@ -844,11 +742,11 @@ export type FulfillmentStartInstruction = {
      */
     minEstimatedDeliveryDate?: string;
     /**
-     * This container is only returned for In-Store Pickup orders, and it indicates the specific merchant's store where the buyer will pick up the order. The In-Store Pickup feature is supported in the US, Canada, UK, Germany, and Australia marketplaces.
+     * With the deprecation of the 'Buy online, pick up in store' (BOPIS) feature, this container is also deprecated and should no longer be returned.
      */
     pickupStep?: PickupStep;
     /**
-     * This container consists of shipping information for this fulfillment, including the shipping carrier, the shipping service option, and the shipment destination. This container is not returned if the value of the <strong>fulfillmentInstructionsType</strong> field is <code>DIGITAL</code>, or for In-Store Pickup orders. <br><br> For Click and Collect orders, the shipping destination will be a brick-and-mortar store where the buyer will pick up the order.
+     * This container consists of shipping information for this fulfillment, including the shipping carrier, the shipping service option, and the shipment destination. This container is not returned if the value of the <strong>fulfillmentInstructionsType</strong> field is <code>DIGITAL</code> or <code>PREPARE_FOR_PICKUP</code>.
      */
     shippingStep?: ShippingStep;
 };
@@ -876,7 +774,7 @@ export type GiftDetails = {
  */
 export type InfoFromBuyer = {
     /**
-     * When the value of this field is <code>true</code> it indicates that the buyer's note regarding the payment dispute (i.e., the <strong>buyerProvided.note</strong> field,) is on hold. When this is the case, the <strong>buyerProvided.note</strong> field will not be returned.<br><br>When the value of this field is <code>false</code>, it is not returned.
+     * When the value of this field is <code>true</code> it indicates that the buyer's note regarding the payment dispute (i.e., the <strong>buyerProvided.note</strong> field) is on hold. When this is the case, the <strong>buyerProvided.note</strong> field will not be returned.<br><br>When the value of this field is <code>false</code>, it is not returned.
      */
     contentOnHold?: boolean;
     /**
@@ -890,7 +788,7 @@ export type InfoFromBuyer = {
 };
 
 /**
- * The base type used by the request payload of the issueRefund method.
+ * The base type used by the request payload of the <strong>issueRefund</strong> method.
  */
 export type IssueRefundRequest = {
     /**
@@ -898,11 +796,11 @@ export type IssueRefundRequest = {
      */
     reasonForRefund: ReasonForRefundEnum;
     /**
-     * This free-text field allows the seller to clarify why the refund is being issued to the buyer. Max Length: 1000
+     * This free-text field allows the seller to clarify why the refund is being issued to the buyer. <br><br><strong>Max Length</strong>: 1000
      */
     comment?: string;
     /**
-     * The refundItems array is only required if the seller is issuing a refund for one or more individual order line items in a multiple line item order. Otherwise, the seller just uses the orderLevelRefundAmount container to specify the amount of the refund for the entire order.
+     * The <strong>refundItems</strong> array is only required if the seller is issuing a refund for one or more individual order line items in a multiple line item order. Otherwise, the seller just uses the <strong>orderLevelRefundAmount</strong> container to specify the amount of the refund for the entire order.
      */
     refundItems?: Array<RefundItem>;
     /**
@@ -920,7 +818,7 @@ export type ItemLocation = {
      */
     countryCode?: CountryCodeEnum;
     /**
-     * Indicates the geographical location of the item (along with the values in the <strong>countryCode</strong> and <strong>postalCode</strong> fields).<br><br>This field provides city, province, state, or similar information.<br><br><span class="tablenote"><strong>Note:</strong> If the item is shipped from a fulfillment center location through the Multi-Warehouse Program, this field will return the geographical location of the fulfillment center closest to the buyer.</span>
+     * This field indicates the geographical location of the item (along with the values in the <strong>countryCode</strong> and <strong>postalCode</strong> fields).<br><br>This field provides city, province, state, or similar information.<br><br><span class="tablenote"><strong>Note:</strong> If the item is shipped from a fulfillment center location through the Multi-Warehouse Program, this field will return the geographical location of the fulfillment center closest to the buyer.</span>
      */
     location?: string;
     /**
@@ -930,15 +828,15 @@ export type ItemLocation = {
 };
 
 /**
- * Type defining the legacyReference container. This container is needed if the seller is issuing a refund for an individual order line item, and wishes to use an item ID and transaction ID to identify the order line item.
+ * This type is used if the seller wants to identify an order line item using the Item ID and the legacy 'Transaction ID' fields instead of using the <strong>lineitemid</strong> field in an <strong>issueRefund</strong> request.
  */
 export type LegacyReference = {
     /**
-     * The unique identifier of a listing. This value can be found in the Transaction container in the response of the getOrder call of the Trading API. Note: Both legacyItemId and legacyTransactionId are needed to identify an order line item.
+     * The unique identifier of a listing. Both the <strong>legacyItemId</strong> and <strong>legacyTransactionId</strong> fields are needed to identify an order line item.
      */
     legacyItemId?: string;
     /**
-     * The unique identifier of a sale/transaction in legacy/Trading API format. A 'transaction ID' is created once a buyer purchases a 'Buy It Now' item or if an auction listing ends with a winning bidder. This value can be found in the Transaction container in the response of the getOrder call of the Trading API. Note: Both legacyItemId and legacyTransactionId are needed to identify an order line item.
+     * The unique identifier of a sale/transaction in legacy APIs. A 'transaction ID' is created once a buyer either purchases a 'Buy It Now' item or is committed to purchasing the item after winning an auction or having the Best Offer accepted by the seller. This value can be found in the <strong>TransactionID</strong> field under the <strong>Transaction</strong> container in the response of the <strong>GetOrders</strong> call of the Trading API. Both the <strong>legacyItemId</strong> and <strong>legacyTransactionId</strong> fields are needed to identify an order line item.
      */
     legacyTransactionId?: string;
 };
@@ -948,7 +846,7 @@ export type LegacyReference = {
  */
 export type LineItem = {
     /**
-     * This array contains information about one or more sales promotions or discounts applied to the line item. It is always returned, but will be returned as an empty array if no special sales promotions or discounts apply to the order line item.
+     * This array contains information about one or more discounts applied to the line item. It is always returned, but will be returned as an empty array if no special discounts apply to the order line item.
      */
     appliedPromotions: Array<AppliedPromotion>;
     /**
@@ -960,7 +858,7 @@ export type LineItem = {
      */
     deliveryCost: DeliveryCost;
     /**
-     * The cost of the line item after applying any discounts. This container is only returned if the order line item was discounted through a promotion.
+     * The cost of the line item after applying any discounts. This container is only returned if the order line item was discounted.
      */
     discountedLineItemCost?: Amount;
     /**
@@ -992,7 +890,7 @@ export type LineItem = {
      */
     lineItemCost: Amount;
     /**
-     * This container consists of information related to shipping dates and expectations, including the 'ship-by date' and expected delivery windows that are based on the seller's stated handling time and the shipping service option that will be used. These fields provide guidance on making sure expected delivery dates are made, whether the order is an <em>eBay Guaranteed Delivery</em> order or a non-guaranteed delivery order.
+     * This container consists of information related to shipping dates and expectations, including the 'ship-by date' and expected delivery windows that are based on the seller's stated handling time and the shipping service option that will be used. These fields provide guidance on making sure expected delivery dates are made.
      */
     lineItemFulfillmentInstructions: LineItemFulfillmentInstructions;
     /**
@@ -1000,7 +898,7 @@ export type LineItem = {
      */
     lineItemFulfillmentStatus: LineItemFulfillmentStatusEnum;
     /**
-     * This is the unique identifier of an eBay order line item. This field is created as soon as there is a commitment to buy from the seller.
+     * This is the unique identifier of an eBay order line item.
      */
     lineItemId: string;
     /**
@@ -1012,7 +910,7 @@ export type LineItem = {
      */
     listingMarketplaceId: MarketplaceIdEnum;
     /**
-     * Contains information about the eBay programs, if any, under which the line item was listed.
+     * This container is returned to indicate one or more of the following three things: the line item is eligible for buyer protection, the line item resulted from an accepted Best Offer, and/or the line item was purchased via a clickable ad link.
      */
     properties: LineItemProperties;
     /**
@@ -1028,19 +926,19 @@ export type LineItem = {
      */
     refunds: Array<LineItemRefund>;
     /**
-     * Seller-defined Stock-Keeping Unit (SKU). This inventory identifier must be unique within the seller's eBay inventory. SKUs are optional when listing in the legacy Trading API system, but SKUs are required when listing items through the Inventory API model.
+     * The seller-defined Stock-Keeping Unit (SKU). SKUs are required for all multiple-SKU listings, but are optional for single-SKU listings created through the <strong>GQL Listing API</strong> or <strong>Trading API</strong>. The <strong>Inventory API</strong> requires SKUs for single and multiple-SKU listings.
      */
     sku?: string;
     /**
-     * The eBay listing type of the line item. The most common listing types are <code>AUCTION</code> and <code>FIXED_PRICE</code>.
+     * The listing type used to sell the line item. The most common listing types are <code>AUCTION</code> and <code>FIXED_PRICE</code>.
      */
     soldFormat: SoldFormatEnum;
     /**
-     * Contains a list of taxes applied to the line item, if any. This array is always returned, but will be returned as empty if no taxes are applicable to the line item.
+     * This array contains a list of taxes applied to the line item, if any. This array is always returned, but will be returned as empty if no taxes are applicable to the line item.
      */
     taxes: Array<Tax>;
     /**
-     * The title of the listing.<br><br><span class="tablenote"><strong>Note:</strong> The Item ID value for the listing will be returned in this field instead of the actual title if this particular listing is on-hold due to an eBay policy violation.</span>
+     * The title of the listing that the line item belongs to.<br><br><span class="tablenote"><strong>Note:</strong> The Item ID value for the listing will be returned in this field instead of the actual title if this particular listing is on-hold due to an eBay policy violation.</span>
      */
     title: string;
     /**
@@ -1048,7 +946,7 @@ export type LineItem = {
      */
     total: Amount;
     /**
-     * An array of aspect name-value pairs that identifies the specific variation of a multi-variation listing. This array can contain multiple name-value pairs, such as <code>color:blue</code> and <code>size:large</code>, and will only be returned for orders created from a multiple-variation listing.
+     * An array of aspect name-value pairs that identifies the specific variation of a multiple-variation listing. This array can contain multiple name-value pairs, such as <code>color:blue</code> and <code>size:large</code>, and will only be returned for orders created from a multiple-variation listing.
      */
     variationAspects?: Array<NameValuePair>;
     /**
@@ -1066,15 +964,15 @@ export type LineItem = {
 };
 
 /**
- * This type contains the specifications for processing the fulfillment of a line item, including the handling window and the delivery window. These fields provide guidance for <i>eBay Guaranteed Delivery</i> as well as for non-guaranteed delivery.
+ * This type contains the specifications for processing the fulfillment of a line item, including the handling window and the delivery window.
  */
 export type LineItemFulfillmentInstructions = {
     /**
-     * This field is reserved for internal or future use. <!-- Destination time zone. This is time zone id from Olson database. Example: America/Los_Angeles. Delivery dates are calculated relative to this time zone. -->
+     * This field is reserved for internal or future use.
      */
     destinationTimeZone?: string;
     /**
-     * Although this field is still returned, it can be ignored since eBay Guaranteed Delivery is no longer a supported feature on any marketplace. This field may get removed from the schema in the future.
+     * This field is deprecated along with the eBay Guaranteed Delivery program. If this is still returned, it can be ignored.
      */
     guaranteedDelivery: boolean;
     /**
@@ -1086,11 +984,11 @@ export type LineItemFulfillmentInstructions = {
      */
     minEstimatedDeliveryDate: string;
     /**
-     * The latest date and time by which the seller should ship line item in order to meet the expected delivery window. This timestamp will be set by eBay based on time of purchase and the seller's stated handling time. The seller must pay extra attention to this date, as a failure to physically ship the line item by this date/time can result in a 'Late shipment' seller defect, and can affect seller level and Top-Rated Seller status. In addition to the seller defect, buyers will be eligible for a shipping cost refund, and will also be eligible to return the item for a full refund (with no return shipping charge) if they choose. <br><br><span class="tablenote"><strong>Note:</strong> This timestamp is in <a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> format, which uses the 24-hour Universal Coordinated Time (UTC) clock. <br><br><strong>Format:</strong> <code>[YYYY]-[MM]-[DD]T[hh]:[mm]:[ss].[sss]Z</code> <br><strong>Example:</strong> <code>2015-08-04T19:09:02.768Z</code></span>
+     * The latest date and time by which the seller should ship the line item in order to meet the expected delivery window. This timestamp will be set by eBay based on time of purchase and the seller's stated handling time. The seller must pay extra attention to this date, as a failure to physically ship the line item by this date/time can result in a 'Late shipment' seller defect, and can affect seller level and Top-Rated Seller status. In addition to the seller defect, buyers will be eligible for a shipping cost refund, and will also be eligible to return the item for a full refund (with no return shipping charge) if they choose. <br><br><span class="tablenote"><strong>Note:</strong> This timestamp is in <a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> format, which uses the 24-hour Universal Coordinated Time (UTC) clock. <br><br><strong>Format:</strong> <code>[YYYY]-[MM]-[DD]T[hh]:[mm]:[ss].[sss]Z</code> <br><strong>Example:</strong> <code>2015-08-04T19:09:02.768Z</code></span>
      */
     shipByDate?: string;
     /**
-     * This field is reserved for internal or future use. <!-- Source time zone. This is time zone id from Olson database. Example: America/Los_Angeles. Ship by date is calculated relative to this time zone. -->
+     * This field is reserved for internal or future use.
      */
     sourceTimeZone?: string;
 };
@@ -1109,7 +1007,7 @@ export type LineItemProperties = {
      */
     buyerProtection: boolean;
     /**
-     * This field is only returned if <code>true</code> and indicates that the purchase occurred by the buyer and seller mutually agreeing on a Best Offer amount. The Best Offer feature can be set up for any listing type, but if this feature is set up for an auction listing, it will no longer be available once a bid has been placed on the listing.
+     * This field is only returned if <code>true</code> and indicates that the purchase occurred by the buyer and seller mutually agreeing on a Best Offer amount.
      */
     fromBestOffer?: boolean;
     /**
@@ -1127,7 +1025,7 @@ export type LineItemReference = {
      */
     lineItemId: string;
     /**
-     * This is the number of lineItems associated with the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-shipping_fulfillment-createshippingfulfillment.shippingfulfillmentdetails.trackingnumber" target="_blank">trackingNumber</a> specified by the seller. This must be a whole number greater than zero (0).<br><br><strong>Default:</strong> 1
+     * This is the number of line items associated with the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-shipping_fulfillment-createshippingfulfillment.shippingfulfillmentdetails.trackingnumber" target="_blank">trackingNumber</a> specified by the seller.
      */
     quantity: number;
 };
@@ -1159,7 +1057,7 @@ export type LineItemRefund = {
  */
 export type LinkedOrderLineItem = {
     /**
-     * This array contains the complete set of item aspects for the linked line item. For example:<br><pre>"lineItemAspects": [<br>    {<br>        "name": "Tire Type",<br>        "value": "All Season"<br>    },<br><br>    ...<br> <br>    {<br>        "name": "Car Type",<br>        "value": "Performance"<br>    }<br>]</pre><span class="tablenote"><strong>Note:</strong> All item specifics for the listing are returned. The name/value pairs returned are in the language of the linked line item's listing site, which may vary from the seller's language.</span>
+     * This array contains the complete set of item aspects for the linked line item. For example:<br><pre>"lineItemAspects": [<br>    {<br>        "name": "Tire Type",<br>        "value": "All Season"<br>    },<br><br>    ...<br> <br>    {<br>        "name": "Car Type",<br>        "value": "Performance"<br>    }<br>]</pre><span class="tablenote"><strong>Note:</strong> All item specifics for the line item are returned. The name/value pairs returned are in the language of the linked line item's listing site, which may vary from the seller's language.</span>
      */
     lineItemAspects?: Array<NameValuePair>;
     /**
@@ -1225,7 +1123,7 @@ export type MonetaryTransaction = {
 export type MonetaryTransactionReasonEnum = 'DISPUTE_FEE' | 'RECOUP_AMOUNT';
 
 /**
- * This enumeration type indicates if the monetary transaction was a charge or a credit to the seller. | - **CHARGE**: This enumeration value indicates that the monetary transaction involves eBay recouping money from the Seller. Generally, this is the amount that the seller is liable to pay to eBay after a dispute is lost. - **CREDIT**: This enumeration value indicates that the monetary transaction is a credit to the seller. Generally, a credit may be due back to the seller after a disputed outcome reversal or an appeal.
+ * This enumeration type indicates if the monetary transaction was a charge or a credit to the seller. | - **CHARGE**: This enumeration value indicates that the monetary transaction involves eBay recouping money from the seller. Generally, this is the amount that the seller is liable to pay to eBay after a dispute is lost. - **CREDIT**: This enumeration value indicates that the monetary transaction is a credit to the seller. Generally, a credit may be due back to the seller after a disputed outcome reversal or an appeal.
  */
 export type MonetaryTransactionTypeEnum = 'CHARGE' | 'CREDIT';
 
@@ -1248,7 +1146,7 @@ export type NameValuePair = {
  */
 export type Order = {
     /**
-     * This container consists of information about the order's buyer. At this time, only the buyer's eBay user ID is returned, but it's possible that more buyer information can be added to this container in the future.<br><br><span class="tablenote"><strong>Note:</strong> Effective September 26, 2025, select developers will no longer receive username data for U.S. users through this field. Instead, an immutable user ID will be returned in its place. For more information, please refer to <a href="/api-docs/static/data-handling-update.html" target="_blank">Data Handling Compliance</a>. </span>
+     * This container consists of information about the order's buyer. <br><br><span class="tablenote"><strong>Note:</strong> Effective September 26, 2025, select developers will no longer receive username data for U.S. users through this container. Instead, an immutable user ID will be returned in its place. For more information, please refer to <a href="/api-docs/static/data-handling-update.html" target="_blank">Data Handling Compliance</a>. </span>
      */
     buyer: Buyer;
     /**
@@ -1264,15 +1162,15 @@ export type Order = {
      */
     creationDate: string;
     /**
-     * This field is only returned if <code>true</code> and indicates that eBay will collect tax (US state-mandated sales tax, Federal and Provincial Sales Tax in Canada, 'Goods and Services' tax in Canada, Australia, and New Zealand, and VAT collected for UK and EU countries,) for at least one line item in the order, and remit the tax to the taxing authority of the buyer's residence. If this field is returned, the seller should search for one or more <strong>ebayCollectAndRemitTaxes</strong> containers at the line item level to get more information about the type of tax and the amount.
+     * This field is only returned if <code>true</code> and indicates that eBay will collect tax (US state-mandated sales tax, Federal and Provincial Sales Tax in Canada, 'Goods and Services' tax in Canada, Australia, and New Zealand, and VAT collected for UK and EU countries) for at least one line item in the order, and remit the tax to the taxing authority of the buyer's residence. If this field is returned, the seller should search for one or more <strong>ebayCollectAndRemitTaxes</strong> containers at the line item level to get more information about the type of tax and the amount.
      */
     ebayCollectAndRemitTax?: boolean;
     /**
-     * This array contains a list of one or more <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-shipping_fulfillment-getshippingfulfillment" target="_blank">getShippingFulfillment</a> call URIs that can be used to retrieve shipping fulfillments that have been set up for the order.
+     * This array contains a list of one or more <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-shipping_fulfillment-getshippingfulfillment" target="_blank">getShippingFulfillment</a> call URIs that can be used to retrieve shipping fulfillments that have been set up for the order. An order can have more than one fulfillment, so this array can contain multiple URIs (for example, when additional fulfillments were created with <strong>createAdditionalShippingFulfillment</strong>).
      */
     fulfillmentHrefs?: Array<string>;
     /**
-     * This container consists of a set of specifications for fulfilling the order, including the type of fulfillment, shipping carrier and service, shipping address, and estimated delivery window. These instructions are derived from the buyer's and seller's eBay account preferences, the listing parameters, and the buyer's checkout selections. The seller can use them as a starting point for packaging, addressing, and shipping the order.<br><br><span class="tablenote"><strong>Note:</strong> Although this container is presented as an array, it currently returns only one set of fulfillment specifications. Additional array members will be supported in future functionality.</span>
+     * This container consists of a set of specifications for fulfilling the order, including the type of fulfillment, shipping carrier and service, shipping address, and estimated delivery window. These instructions are derived from the buyer's and seller's eBay account preferences, the listing parameters, and the buyer's checkout selections. The seller can use them as a starting point for packaging, addressing, and shipping the order.<br><br><span class="tablenote"><strong>Note:</strong> Although this container is presented as an array, it currently returns only one set of fulfillment specifications.</span>
      */
     fulfillmentStartInstructions: Array<FulfillmentStartInstruction>;
     /**
@@ -1304,11 +1202,11 @@ export type Order = {
      */
     pricingSummary: PricingSummary;
     /**
-     * This container is returned for orders that are eligible for eBay's Authenticity Guarantee service. The seller ships Authenticity Guarantee service items to the authentication partner instead of the buyer. The authenticator address is found in the <code>fulfillmentStartInstructions.shippingStep.shipTo</code> container. If the item is successfully authenticated, the authenticator will ship the item to the buyer.
+     * This container is returned for orders that are eligible for different eBay programs/features such as Authenticity Guarantee, eBay-managed shipping, PSA Vault, or eBay International Shipping.
      */
     program?: Program;
     /**
-     * An eBay-generated identifier that is used to identify and manage orders through the Selling Manager and Selling Manager Pro tools. This order identifier can also be found on the Orders grid page and in the Sales Record pages in Seller Hub. A <strong>salesRecordReference</strong> number is only generated and returned at the order level, and not at the order line item level.<br><br> In cases where the seller does not have a Selling Manager or Selling Manager Pro subscription nor access to Seller Hub, this field may not be returned.
+     * This field is deprecated. It was historically used in conjunction with Selling Manager Pro tool, but this tool was replaced with Seller Hub. If this field is returned with an order, it has no practical use and can be ignored.
      */
     salesRecordReference?: string;
     /**
@@ -1376,7 +1274,7 @@ export type OrderRefund = {
 };
 
 /**
- * This type contains the specifications for the collection of orders that match the search or filter criteria of a <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-order-getorders" target="_blank">getOrders</a> call. The collection is grouped into a result set, and based on the query parameters that are set (including the <strong>limit</strong> and <strong>offset</strong> parameters), the result set may included multiple pages, but only one page of the result set can be viewed at a time.
+ * This type contains the specifications for the collection of orders that match the search or filter criteria of a <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-order-getorders" target="_blank">getOrders</a> method. The collection is grouped into a result set, and based on the query parameters that are set (including the <strong>limit</strong> and <strong>offset</strong> parameters), the result set may include multiple pages, but only one page of the result set can be viewed at a time.
  */
 export type OrderSearchPagedCollection = {
     /**
@@ -1384,7 +1282,7 @@ export type OrderSearchPagedCollection = {
      */
     href: string;
     /**
-     * The maximum number of orders returned per page of the result set. The <strong>limit</strong> value can be passed in as a query parameter, or if omitted, its value defaults to <code>50</code>. <br><br><span class="tablenote"><strong>Note:</strong> If this is the last or only page of the result set, the page may contain fewer orders than the <strong>limit</strong> value.  To determine the number of pages in a result set, divide the <strong>total</strong> value (total number of orders matching input criteria) by this <strong>limit</strong> value, and then round up to the next integer. For example, if the <strong>total</strong> value was <code>120</code> (120 total orders) and the <strong>limit</strong> value was <code>50</code> (show 50 orders per page), the total number of pages in the result set is three, so the seller would have to make three separate <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-order-getorders" target="_blank">getOrders</a> calls to view all orders matching the input criteria. </span><strong>Default:</strong> <code>50</code>
+     * The maximum number of orders returned per page of the result set. The <strong>limit</strong> value can be passed in as a query parameter, or if omitted, its value defaults to <code>50</code>. <br><br><span class="tablenote"><strong>Note:</strong> If this is the last or only page of the result set, the page may contain fewer orders than the <strong>limit</strong> value.  To determine the number of pages in a result set, divide the <strong>total</strong> value (total number of orders matching input criteria) by this <strong>limit</strong> value, and then round up to the next integer. For example, if the <strong>total</strong> value was <code>120</code> (120 total orders) and the <strong>limit</strong> value was <code>50</code> (show 50 orders per page), the total number of pages in the result set is three, so the seller would have to make three separate <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-order-getorders" target="_blank">getOrders</a> methods to view all orders matching the input criteria. </span><strong>Default:</strong> <code>50</code>
      */
     limit: number;
     /**
@@ -1396,7 +1294,7 @@ export type OrderSearchPagedCollection = {
      */
     offset: number;
     /**
-     * This array contains one or more orders that are part of the current result set, that is controlled by the input criteria. The details of each order include information about the buyer, order history, shipping fulfillments, line items, costs, payments, and order fulfillment status. <br><br>By default, orders are returned according to creation date (oldest to newest), but the order will vary according to any filter that is set in request.
+     * This array contains one or more orders that are part of the current result set, that is controlled by the input criteria. The details of each order include information about the buyer, order history, shipping fulfillments, line items, costs, payments, and order fulfillment status. <br><br>By default, orders are returned according to creation date (oldest to newest), but the order will vary according to any filter that is set in the request.
      */
     orders: Array<Order>;
     /**
@@ -1423,11 +1321,11 @@ export type OutcomeEnum = 'SELLER_LOST' | 'SELLER_WON' | 'SELLER_ACCEPT';
  */
 export type Payment = {
     /**
-     * The amount that seller receives for the order via the payment method mentioned in <strong>Payment.paymentMethod</strong>.<br><br><span class="tablenote"><strong>Note:</strong> For orders that are subject to eBay 'Collect and Remit' tax, which includes US state-mandated sales tax, Federal and Provincial Sales Tax in Canada, 'Good and Services' tax in Canada, Australia, and New Zealand, and VAT collected for UK or EU, the 'Collect and Remit' tax amount for the order will be included in this <strong>amount.value</strong> field (and in the <strong>amount.convertedFromValue</strong> field if currency conversion is applicable).<br><br> To determine if 'Collect and Remit' taxes were added into this <strong>totalDueSeller</strong> value, the user can check for the corresponding <strong>lineItems.ebayCollectAndRemitTaxes</strong> and the <strong>lineItems.taxes</strong> containers in the response. If both of these containers appear for one or more line items in the response with the following <strong>taxType</strong> values, the 'Collect and Remit' tax amount that the buyer paid is included in this amount:<ul><li><code>STATE_SALES_TAX</code>: US</li><li><code>PROVINCE_SALES_TAX</code>: Provincial Sales Tax in Canada</li><li><code>GST</code>: Canada, Australia, and New Zealand</li><li><code>VAT</code>: UK and EU countries</li></ul></span>
+     * The amount that the seller receives for the order via the payment method mentioned in <strong>Payment.paymentMethod</strong>.<br><br><span class="tablenote"><strong>Note:</strong> For orders that are subject to eBay 'Collect and Remit' tax, which includes US state-mandated sales tax, Federal and Provincial Sales Tax in Canada, 'Goods and Services' tax in Canada, Australia, and New Zealand, and VAT collected for UK or EU, the 'Collect and Remit' tax amount for the order will be included in this <strong>amount.value</strong> field (and in the <strong>amount.convertedFromValue</strong> field if currency conversion is applicable).<br><br> To determine if 'Collect and Remit' taxes were added into this <strong>totalDueSeller</strong> value, the user can check for the corresponding <strong>lineItems.ebayCollectAndRemitTaxes</strong> and the <strong>lineItems.taxes</strong> containers in the response. If both of these containers appear for one or more line items in the response with the following <strong>taxType</strong> values, the 'Collect and Remit' tax amount that the buyer paid is included in this amount:<ul><li><code>STATE_SALES_TAX</code>: US</li><li><code>PROVINCE_SALES_TAX</code>: Provincial Sales Tax in Canada</li><li><code>GST</code>: Canada, Australia, and New Zealand</li><li><code>VAT</code>: UK and EU countries</li></ul></span>
      */
     amount: Amount;
     /**
-     * The date and time that the payment was received by the seller. This field will not be returned if buyer has yet to pay for the order. This timestamp is in <a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> format, which uses the 24-hour Universal Coordinated Time (UTC) clock. <br><br><strong>Format:</strong> <code>[YYYY]-[MM]-[DD]T[hh]:[mm]:[ss].[sss]Z</code> <br><strong>Example:</strong> <code>2015-08-04T19:09:02.768Z</code>
+     * The date and time that the payment was received by the seller. This field will not be returned if the buyer has yet to pay for the order. This timestamp is in <a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> format, which uses the 24-hour Universal Coordinated Time (UTC) clock. <br><br><strong>Format:</strong> <code>[YYYY]-[MM]-[DD]T[hh]:[mm]:[ss].[sss]Z</code> <br><strong>Example:</strong> <code>2015-08-04T19:09:02.768Z</code>
      */
     paymentDate?: string;
     /**
@@ -1473,11 +1371,11 @@ export type PaymentDispute = {
      */
     closedDate?: string;
     /**
-     * This container shows any evidence that has been provided by the seller to contest the payment dispute. Evidence may include shipment tracking information, proof of authentication documentation, image(s) to proof that an item is as described, or financial documentation/invoice.<br><br>This container is only returned if the seller has provided at least one document used as evidence against the payment dispute.
+     * This array shows details on evidence that has been provided by the seller to contest/address the payment dispute. An evidence file may include shipment tracking information, proof of authentication documentation, image(s) to prove that an item is as described, or financial documentation/invoice.
      */
     evidence?: Array<DisputeEvidence>;
     /**
-     * This container is returned if one or more evidence documents are being requested from the seller.
+     * This array is returned if one or more evidence documents are being requested from the seller.
      */
     evidenceRequests?: Array<EvidenceRequest>;
     /**
@@ -1485,11 +1383,11 @@ export type PaymentDispute = {
      */
     lineItems?: Array<OrderLineItems>;
     /**
-     * This array provide details about one or more monetary transactions that occur as part of a payment dispute. This array is only returned once one or more monetary transacations occur with a payment dispute.
+     * This array provides details about one or more monetary transactions that occur as part of a payment dispute. This array is only returned once one or more monetary transactions occur with a payment dispute.
      */
     monetaryTransactions?: Array<MonetaryTransaction>;
     /**
-     * This field shows information that the seller provides about the dispute, such as the basis for the dispute, any relevant evidence, tracking numbers, and so forth.<br><br>This field is limited to 1000 characters.
+     * This field shows information that the seller provides about the dispute, such as the basis for the dispute, any relevant evidence, tracking numbers, and so forth.<br><br><strong>Max Length</strong>: 1000 characters.
      */
     note?: string;
     /**
@@ -1517,7 +1415,7 @@ export type PaymentDispute = {
      */
     resolution?: PaymentDisputeOutcomeDetail;
     /**
-     * The timestamp in this field shows the date/time when the seller must response to a payment dispute, so this field is only returned for payment disputes in the <code>ACTION_NEEDED</code> state. For payment disputes that currently require action by the seller, that same seller should look at the <strong>availableChoices</strong> array to see the available actions.<br><br>The timestamps returned here use the <a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> 24-hour date and time format, and the time zone used is Universal Coordinated Time (UTC), also known as Greenwich Mean Time (GMT), or Zulu. The ISO 8601 format looks like this: <em>yyyy-MM-ddThh:mm.ss.sssZ</em>. An example would be <code>2019-08-04T19:09:02.768Z</code>.
+     * The timestamp in this field shows the date/time when the seller must respond to a payment dispute, so this field is only returned for payment disputes in the <code>ACTION_NEEDED</code> state. For payment disputes that currently require action by the seller, that same seller should look at the <strong>availableChoices</strong> array to see the available actions.<br><br>The timestamps returned here use the <a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> 24-hour date and time format, and the time zone used is Universal Coordinated Time (UTC), also known as Greenwich Mean Time (GMT), or Zulu. The ISO 8601 format looks like this: <em>yyyy-MM-ddThh:mm.ss.sssZ</em>. An example would be <code>2019-08-04T19:09:02.768Z</code>.
      */
     respondByDate?: string;
     /**
@@ -1543,7 +1441,7 @@ export type PaymentDisputeActivity = {
      */
     activityDate?: string;
     /**
-     * This enumeration value indicates the type of activity that occured on the payment dispute. For example, a value of <code>DISPUTE_OPENED</code> is returned when a payment disute is first created,  a value indicating the seller's decision on the dispute, such as <code>SELLER_CONTEST</code>, is returned when seller makes a decision to accept or contest dispute, and a value of <code>DISPUTE_CLOSED</code> is returned when a payment disute is resolved. See <strong>ActivityEnum</strong> for an explanation of each of the values that may be returned here.
+     * This enumeration value indicates the type of activity that occurred on the payment dispute. For example, a value of <code>DISPUTE_OPENED</code> is returned when a payment dispute is first created,  a value indicating the seller's decision on the dispute, such as <code>SELLER_CONTEST</code>, is returned when the seller makes a decision to accept or contest the dispute, and a value of <code>DISPUTE_CLOSED</code> is returned when a payment dispute is resolved. See <strong>ActivityEnum</strong> for an explanation of each of the values that may be returned here.
      */
     activityType?: ActivityEnum;
     /**
@@ -1557,7 +1455,7 @@ export type PaymentDisputeActivity = {
  */
 export type PaymentDisputeActivityHistory = {
     /**
-     * This array holds all activities of a payment dispute, from creation to resolution. For each activity, the activity type, the actor, and a timestamp is shown. The <strong>getActivities</strong> response is dynamic, and grows with each recorded activity.
+     * This array holds all activities of a payment dispute, from creation to resolution. For each activity, the activity type, the actor, and a timestamp are shown. The <strong>getActivities</strong> response is dynamic, and grows with each recorded activity.
      */
     activity?: Array<PaymentDisputeActivity>;
 };
@@ -1633,7 +1531,7 @@ export type PaymentDisputeSummary = {
      */
     reason?: DisputeReasonEnum;
     /**
-     * The timestamp in this field shows the date/time when the seller must response to a payment dispute, so this field is only returned for payment disputes in the <code>ACTION_NEEDED</code> state. For payment disputes that require action by the seller, that same seller must call <strong>getPaymentDispute</strong> to see the next action(s) that they can take against the payment dispute.<br><br>The timestamps returned here use the <a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> 24-hour date and time format, and the time zone used is Universal Coordinated Time (UTC), also known as Greenwich Mean Time (GMT), or Zulu. The ISO 8601 format looks like this: <em>yyyy-MM-ddThh:mm.ss.sssZ</em>. An example would be <code>2019-08-04T19:09:02.768Z</code>.
+     * The timestamp in this field shows the date/time when the seller must respond to a payment dispute, so this field is only returned for payment disputes in the <code>ACTION_NEEDED</code> state. For payment disputes that require action by the seller, that same seller must call <strong>getPaymentDispute</strong> to see the next action(s) that they can take against the payment dispute.<br><br>The timestamps returned here use the <a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> 24-hour date and time format, and the time zone used is Universal Coordinated Time (UTC), also known as Greenwich Mean Time (GMT), or Zulu. The ISO 8601 format looks like this: <em>yyyy-MM-ddThh:mm.ss.sssZ</em>. An example would be <code>2019-08-04T19:09:02.768Z</code>.
      */
     respondByDate?: string;
 };
@@ -1669,7 +1567,7 @@ export type PaymentHold = {
 };
 
 /**
- * This enumerated type contains the payment methods that a buyer may use for order payment. | - **CREDIT_CARD**: This enumeration value indicates that the buyer used a credit card to pay for the order. - **PAYPAL**: This enumeration value indicates that the buyer used PayPal to pay for the order. <strong>Note</strong>: This value should no longer be returned, as eBay manages all online payments from buyers. When eBay does handle the online payment from the buyer, the <code>EBAY</code> value will be returned instead. - **CASHIER_CHECK**: This enumeration value indicates that the buyer used a cashier's check to pay for the order. This form of payment can only be used for payment transactions off of eBay's platform, and this value will only appear if the seller updates the completed order with the payment details. - **PERSONAL_CHECK**: This enumeration value indicates that the buyer used a personal check to pay for the order. This form of payment can only be used for payment transactions off of eBay's platform, and this value will only appear if the seller updates the completed order with the payment details. - **CASH_ON_PICKUP**: This enumeration value indicates that the buyer used cash to pay for the order. This form of payment can only be used for payment transactions off of eBay's platform, and this value will only appear if the seller updates the completed order with the payment details. - **EFT**: This enumeration value indicates that the buyer used an Electronic Funds Transfer (EFT) to pay for the order. This form of payment can only be used for payment transactions off of eBay's platform, and this vaue will only appear if the seller updates the completed order with the payment details. - **EBAY**: This enumeration value is returned whenever eBay handles the online payment from the buyer. - **ESCROW**: This enumeration value indicates that the buyer used Escrow to pay for the order. This form of payment is used for high-value orders.
+ * This enumerated type contains the payment methods that a buyer may use for order payment. | - **CREDIT_CARD**: This enumeration value indicates that the buyer used a credit card to pay for the order. - **PAYPAL**: This enumeration value indicates that the buyer used PayPal to pay for the order. <strong>Note</strong>: This value should no longer be returned, as eBay manages all online payments from buyers. When eBay does handle the online payment from the buyer, the <code>EBAY</code> value will be returned instead. - **CASHIER_CHECK**: This enumeration value indicates that the buyer used a cashier's check to pay for the order. This form of payment can only be used for payment transactions off of eBay's platform, and this value will only appear if the seller updates the completed order with the payment details. - **PERSONAL_CHECK**: This enumeration value indicates that the buyer used a personal check to pay for the order. This form of payment can only be used for payment transactions off of eBay's platform, and this value will only appear if the seller updates the completed order with the payment details. - **CASH_ON_PICKUP**: This enumeration value indicates that the buyer used cash to pay for the order. This form of payment can only be used for payment transactions off of eBay's platform, and this value will only appear if the seller updates the completed order with the payment details. - **EFT**: This enumeration value indicates that the buyer used an Electronic Funds Transfer (EFT) to pay for the order. This form of payment can only be used for payment transactions off of eBay's platform, and this value will only appear if the seller updates the completed order with the payment details. - **EBAY**: This enumeration value is returned whenever eBay handles the online payment from the buyer. - **ESCROW**: This enumeration value indicates that the buyer used Escrow to pay for the order. This form of payment is used for high-value orders.
  */
 export type PaymentMethodTypeEnum = 'CREDIT_CARD' | 'PAYPAL' | 'CASHIER_CHECK' | 'PERSONAL_CHECK' | 'CASH_ON_PICKUP' | 'EFT' | 'EBAY' | 'ESCROW';
 
@@ -1701,7 +1599,7 @@ export type PaymentSummary = {
  */
 export type Phone = {
     /**
-     *  The two-letter, <a href="https://www.iso.org/iso-3166-country-codes.html" target="_blank">ISO 3166</a> code associated with the seller's phone number. This field is needed if the buyer is located in a different country than the seller. It is also OK to provide if the buyer and seller are both located in the same country<br><br>See <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-payment_dispute-acceptpaymentdispute.countrycodeenum">CountryCodeEnum</a> for a list of supported values.
+     *  The two-letter, <a href="https://www.iso.org/iso-3166-country-codes.html" target="_blank">ISO 3166</a> code associated with the seller's phone number. This field is needed if the buyer is located in a different country than the seller. It is also OK to provide if the buyer and seller are both located in the same country.<br><br>See <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-payment_dispute-acceptpaymentdispute.countrycodeenum">CountryCodeEnum</a> for a list of supported values.
      */
     countryCode?: string;
     /**
@@ -1721,11 +1619,11 @@ export type PhoneNumber = {
 };
 
 /**
- * This type is used to indicate the merchant's store where the buyer will pickup their In-Store Pickup order. The <strong>pickupStep</strong> container is only returned for In-Store Pickup orders. The In-Store Pickup feature is supported in the US, Canada, UK, Germany, and Australia marketplaces.
+ * With the deprecation of the 'Buy online, pick up in store' (BOPIS) feature, this type is also deprecated and no longer applicable.
  */
 export type PickupStep = {
     /**
-     * A merchant-defined unique identifier of the merchant's store where the buyer will pick up their In-Store Pickup order.<br><br> This field is always returned with the <strong>pickupStep</strong> container.
+     * With the deprecation of the 'Buy online, pick up in store' (BOPIS) feature, this field is also deprecated and should no longer be returned.
      */
     merchantLocationKey?: string;
 };
@@ -1765,11 +1663,11 @@ export type PricingSummary = {
      */
     fee?: Amount;
     /**
-     * This container shows the total amount of all item price discounts (including promotions) that apply to the order and reduce its cost to the buyer. This should be a negative real number. <br><br>This container is only returned if special discounts are being applied to the order.
+     * This container shows the total amount of all item price discounts that apply to the order and reduce its cost to the buyer. This should be a negative real number. <br><br>This container is only returned if special discounts are being applied to the order.
      */
     priceDiscount?: Amount;
     /**
-     * This container shows the cumulative costs of of all units of all line items in the order before any discount is applied.
+     * This container shows the cumulative costs of all units of all line items in the order before any discount is applied.
      */
     priceSubtotal: Amount;
     /**
@@ -1777,7 +1675,7 @@ export type PricingSummary = {
      */
     tax?: Amount;
     /**
-     * The total cost of the order after adding all line item costs, delivery costs, sales tax, and special fees and then subtracting all special discounts and price adjustments.<br><br><span class="tablenote"><strong>Note:</strong> For orders that are subject to eBay 'Collect and Remit' tax, the 'Collect and Remit' tax amount for the order will be included in this <strong>total</strong> value only when the <strong>fieldGroups</strong> query parameter is set to <code>TAX_BREAKDOWN</code>. If the <strong>fieldGroups</strong> query parameter is not set to <code>TAX_BREAKDOWN</code>, 'Collect and Remit' will not be added into this <strong>total</strong> value.<br><br>To determine if 'Collect and Remit' taxes were added into this <strong>total</strong> value, the user can check for the corresponding <strong>lineItems.ebayCollectAndRemitTaxes</strong> and the <strong>lineItems.taxes</strong> containers in the response. If both of these containers appear for one or more line items in the response with the following <strong>taxType</strong> values, the 'Collect and Remit' tax amount that the buyer paid is included in this amount:<ul><li><code>STATE_SALES_TAX</code>: US state-mandated sales tax</li><li><code>PROVINCE_SALES_TAX</code>: Provincial Sales Tax in Canada</li><li><code>GST</code>: 'Good and Services' tax in Canada, Australia, and New Zealand</li><li><code>VAT</code>: VAT collected for UK and EU countries</li></ul></span>
+     * The total cost of the order after adding all line item costs, delivery costs, sales tax, and special fees and then subtracting all special discounts and price adjustments.<br><br><span class="tablenote"><strong>Note:</strong> For orders that are subject to eBay 'Collect and Remit' tax, the 'Collect and Remit' tax amount for the order will be included in this <strong>total</strong> value only when the <strong>fieldGroups</strong> query parameter is set to <code>TAX_BREAKDOWN</code>. If the <strong>fieldGroups</strong> query parameter is not set to <code>TAX_BREAKDOWN</code>, 'Collect and Remit' will not be added into this <strong>total</strong> value.<br><br>To determine if 'Collect and Remit' taxes were added into this <strong>total</strong> value, the user can check for the corresponding <strong>lineItems.ebayCollectAndRemitTaxes</strong> and the <strong>lineItems.taxes</strong> containers in the response. If both of these containers appear for one or more line items in the response with the following <strong>taxType</strong> values, the 'Collect and Remit' tax amount that the buyer paid is included in this amount:<ul><li><code>STATE_SALES_TAX</code>: US state-mandated sales tax</li><li><code>PROVINCE_SALES_TAX</code>: Provincial Sales Tax in Canada</li><li><code>GST</code>: 'Goods and Services' tax in Canada, Australia, and New Zealand</li><li><code>VAT</code>: VAT collected for UK and EU countries</li></ul></span>
      */
     total: Amount;
 };
@@ -1795,7 +1693,7 @@ export type Program = {
      */
     ebayShipping?: EbayShipping;
     /**
-     * This field provides information about the eBay vault program that has been selected for an order. This is returned only for those items that are eligible for the eBay Vault Program.
+     * This field provides information about the PSA vault (formerly called eBay Vault) program that has been selected for an order. This is returned only for those items that are eligible for the PSA Vault Program.
      */
     ebayVault?: EbayVaultProgram;
     /**
@@ -1832,7 +1730,7 @@ export type Property = {
 export type ProtectionStatusEnum = 'FULLY_PROTECTED' | 'PARTIALLY_PROTECTED' | 'NOT_PROTECTED' | 'MANUAL_REVIEW';
 
 /**
- * This type contains the criteria for specifying a range of values of a field.<br><br><span class="tablenote"><strong>Note:</strong> The <strong>RangeValue</strong> type provides the underlying data structure for the <strong>FilterField.range</strong> field for orders returned by a search. However, this type is not used directly in any call.</span>
+ * This type contains the criteria for specifying a range of values of a field.<br><br><span class="tablenote"><strong>Note:</strong> The <strong>RangeValue</strong> type provides the underlying data structure for the <strong>FilterField.range</strong> field for orders returned by a search. However, this type is not used directly in any method.</span>
  */
 export type RangeValue = {
     /**
@@ -1858,16 +1756,16 @@ export type RangeValue = {
 };
 
 /**
- * This type defines the enumeration values that can be used in the <strong>reasonForRefund</strong> field to identify the reason why a buyer refund is being issued for the order. | - **BUYER_CANCEL**: This enumeration value is used if a full refund is being issued because the buyer initiated the cancellation of an order. - **SELLER_CANCEL**: This enumeration value is used if a full refund is being issued because the seller initiated the cancellation of an order. A seller might cancel an order if an item is out of stock, or perhaps has become damaged since the creation of the listing. - **ITEM_NOT_RECEIVED**: This enumeration value is used if a full refund is being issued because the buyer never received the item. - **BUYER_RETURN**: This enumeration value is used if a full refund is being issued because the buyer has returned the buyer returned the item due to buyer remorse or another reason besides 'Not as Described'. - **ITEM_NOT_AS_DESCRIBED**: This enumeration value is used if a partial or full refund is being issued because the buyer has stated that the item is 'Not as Described'. - **OTHER_ADJUSTMENT**: This enumeration value should be used if a partial or full refund is being issued for no specific reason. - **SHIPPING_DISCOUNT**: This enumeration value is used if a partial refund is being issued due to the seller wanting to pass on a shipping discount to the buyer.
+ * This type defines the enumeration values that can be used in the <strong>reasonForRefund</strong> field to identify the reason why a buyer refund is being issued for the order. | - **BUYER_CANCEL**: This enumeration value is used if a full refund is being issued because the buyer initiated the cancellation of an order. - **SELLER_CANCEL**: This enumeration value is used if a full refund is being issued because the seller initiated the cancellation of an order. A seller might cancel an order if an item is out of stock, or perhaps has become damaged since the creation of the listing. - **ITEM_NOT_RECEIVED**: This enumeration value is used if a full refund is being issued because the buyer never received the item. - **BUYER_RETURN**: This enumeration value is used if a full refund is being issued because the buyer has returned the item due to buyer remorse or another reason besides 'Not as Described'. - **ITEM_NOT_AS_DESCRIBED**: This enumeration value is used if a partial or full refund is being issued because the buyer has stated that the item is 'Not as Described'. - **OTHER_ADJUSTMENT**: This enumeration value should be used if a partial or full refund is being issued for no specific reason. - **SHIPPING_DISCOUNT**: This enumeration value is used if a partial refund is being issued due to the seller wanting to pass on a shipping discount to the buyer.
  */
 export type ReasonForRefundEnum = 'BUYER_CANCEL' | 'SELLER_CANCEL' | 'ITEM_NOT_RECEIVED' | 'BUYER_RETURN' | 'ITEM_NOT_AS_DESCRIBED' | 'OTHER_ADJUSTMENT' | 'SHIPPING_DISCOUNT';
 
 /**
- * This is the base type of the issueRefund response payload. As long as the issueRefund method does not trigger an error, a response payload will be returned.
+ * This is the base type of the <strong>issueRefund</strong> response payload. As long as the issueRefund method does not trigger an error, a response payload will be returned.
  */
 export type Refund = {
     /**
-     * The unique identifier of the order refund. This value is returned unless the refund operation fails (refundStatus value shows FAILED). This identifier can be used to track the status of the refund through a getOrder or getOrders call. For order-level refunds, check the paymentSummary.refunds.refundId field in the getOrder/getOrders response, and for line item level refunds, check the lineItems.refunds.refundId field(s) in the getOrder/getOrders response.
+     * The unique identifier of the order refund. This value is returned unless the refund operation fails (refundStatus value shows FAILED). This identifier can be used to track the status of the refund through a <strong>getOrder</strong> or <strong>getOrders</strong> method. For order-level refunds, check the paymentSummary.refunds.refundId field in the getOrder/getOrders response, and for line item level refunds, check the lineItems.refunds.refundId field(s) in the getOrder/getOrders response.
      */
     refundId?: string;
     /**
@@ -1877,7 +1775,7 @@ export type Refund = {
 };
 
 /**
- * This type is used if the seller is issuing a refund for one or more individual order line items in a multiple line item order. Otherwise, the seller just uses the orderLevelRefundAmount container to specify the amount of the refund for the entire order.
+ * This type is used if the seller is issuing a refund for one or more individual order line items in a multiple line item order. Otherwise, the seller just uses the <strong>orderLevelRefundAmount</strong> container to specify the amount of the refund for the entire order.
  */
 export type RefundItem = {
     /**
@@ -1889,7 +1787,7 @@ export type RefundItem = {
      */
     lineItemId?: string;
     /**
-     * This container is needed if the seller is issuing a refund for an individual order line item, and wishes to use an item ID/transaction ID pair to identify the order line item.<br><br>Either this container or the <strong>lineItemId</strong> field is needed to identify an individual order line item that will receive a refund. <br><br><span class="tablenote"><strong>Note:</strong> This container should <strong>only</strong> be used if a seller is using the<a href="https://developer.ebay.com/devzone/xml/docs/reference/ebay/getorders.html" target="_blank">getOrders</a> method of the <strong>Trading API</strong>.</span>
+     * This container is needed if the seller is issuing a refund for an individual order line item, and wishes to use an item ID/transaction ID pair to identify the order line item.<br><br>Either this container or the <strong>lineItemId</strong> field is needed to identify an individual order line item that will receive a refund. <br><br><span class="tablenote"><strong>Note:</strong> This container should <strong>only</strong> be used if a user is still using the legacy <a href="https://developer.ebay.com/devzone/xml/docs/reference/ebay/getorders.html" target="_blank">GetOrders</a> call of the <strong>Trading API</strong>.</span>
      */
     legacyReference?: LegacyReference;
 };
@@ -1913,7 +1811,7 @@ export type ReturnAddress = {
      */
     addressLine1?: string;
     /**
-     * The second line of the street address. This line is not always necessarily, but is often used for apartment number or suite number, or other relevant information that can not fit on the first line.
+     * The second line of the street address. This line is not always necessary, but is often used for apartment number or suite number, or other relevant information that can not fit on the first line.
      */
     addressLine2?: string;
     /**
@@ -1929,7 +1827,7 @@ export type ReturnAddress = {
      */
     county?: string;
     /**
-     * The full name of return address owner.
+     * The full name of the return address owner.
      */
     fullName?: string;
     /**
@@ -1962,16 +1860,16 @@ export type SellerActionsToRelease = {
 export type SellerDecisionEnum = 'SELLER_ACCEPT' | 'SELLER_ACCEPT_WITH_RETURN' | 'SELLER_CONTEST';
 
 /**
- * This enumeration type defines the different options that a seller has taken against a payment dispute initiated by a buyer. | - **SELLER_ACCEPT**: This enumeration value indicates that the seller has accepted the payment dispute and agrees to issue a refund to buyer. - **SELLER_ACCEPT_WITH_RETURN**: This enumeration value indicates that the seller has accepted the payment dispute and agrees to issue a refund to buyer as soon as the item is returned to the seller. - **SELLER_CONTEST**: This enumeration value indicates that the seller is contesting the payment dispute. - **SELLER_RESPONSE_OVERDUE**: This enumeration value indicates that the seller has yet to respond to the payment dispute, and the response is now overdue. The seller should respond the payment dispute as soon as possible.
+ * This enumeration type defines the different options that a seller has taken against a payment dispute initiated by a buyer. | - **SELLER_ACCEPT**: This enumeration value indicates that the seller has accepted the payment dispute and agrees to issue a refund to buyer. - **SELLER_ACCEPT_WITH_RETURN**: This enumeration value indicates that the seller has accepted the payment dispute and agrees to issue a refund to buyer as soon as the item is returned to the seller. - **SELLER_CONTEST**: This enumeration value indicates that the seller is contesting the payment dispute. - **SELLER_RESPONSE_OVERDUE**: This enumeration value indicates that the seller has yet to respond to the payment dispute, and the response is now overdue. The seller should respond to the payment dispute as soon as possible.
  */
 export type SellerResponseEnum = 'SELLER_ACCEPT' | 'SELLER_ACCEPT_WITH_RETURN' | 'SELLER_CONTEST' | 'SELLER_RESPONSE_OVERDUE';
 
 /**
- * This type contains the complete details of an existing fulfillment for an order.
+ * This type contains the complete details of an existing fulfillment for an order. An order can have multiple fulfillments; each one represents a separately created fulfillment/package.
  */
 export type ShippingFulfillment = {
     /**
-     * The unique identifier of the fulfillment; for example, <code>9405509699937003457459</code>. This eBay-generated value is created with a successful <strong>createShippingFulfillment</strong> call.
+     * The unique identifier of the fulfillment. This eBay-generated value is created with a successful <strong>createShippingFulfillment</strong> or <strong>createAdditionalShippingFulfillment</strong> call. An order can have multiple fulfillment IDs, and each fulfillment ID represents a separately created fulfillment/package.
      */
     fulfillmentId: string;
     /**
@@ -1993,11 +1891,11 @@ export type ShippingFulfillment = {
 };
 
 /**
- * This type contains the details for creating a fulfillment for an order.
+ * This type contains the details for creating a fulfillment for an order. Use this type with <strong>createShippingFulfillment</strong> to create the initial fulfillment for a shipment/package, or to replace the originally submitted fulfillment details. To create an additional fulfillment that coexists with an existing one, use <strong>createAdditionalShippingFulfillment</strong> instead.
  */
 export type ShippingFulfillmentDetails = {
     /**
-     * This array contains a list of or more line items and the quantity that will be shipped in the same package.
+     * This array contains a list of one or more line items and the quantity that will be shipped in the same package.
      */
     lineItems: Array<LineItemReference>;
     /**
@@ -2015,11 +1913,11 @@ export type ShippingFulfillmentDetails = {
 };
 
 /**
- * This type contains the specifications for the entire collection of shipping fulfillments that are associated with the order specified by a <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-shipping_fulfillment-getshippingfulfillments" target="_blank">getShippingFulfillments</a> call. The <strong>fulfillments</strong> container returns an array of all the fulfillments in the collection.
+ * This type contains the details on all fulfillments associated with the specified order.
  */
 export type ShippingFulfillmentPagedCollection = {
     /**
-     * This array contains one or more fulfillments required for the order that was specified in method endpoint.
+     * This array contains one or more fulfillments associated with the order specified in the path parameter. This is the full list of fulfillments for the order, so it contains multiple fulfillment records if the seller has used <strong>createAdditionalShippingFulfillment</strong> to create additional fulfillments.
      */
     fulfillments: Array<ShippingFulfillment>;
     /**
@@ -2031,41 +1929,41 @@ export type ShippingFulfillmentPagedCollection = {
      */
     warnings?: Array<ErrorDetail>;
     /**
-     * Maximum number of fulfillments returned per page.
+     * The maximum number of fulfillments that can be returned per page of results.
      */
     limit?: number;
     /**
-     * Number of fulfillments skipped before this page.
+     * The number of fulfillments to skip before rendering this page.
      */
     offset?: number;
     /**
-     * URI of the next page of results, if one exists.
+     * The URI of the next page of results, if one exists.
      */
     next?: string;
     /**
-     * URI of the previous page of results, if one exists.
+     * The URI of the previous page of results, if one exists.
      */
     prev?: string;
 };
 
 /**
- * This type contains shipping information for a fulfillment, including the shipping carrier, the shipping service option, the shipment destination, and the Global Shipping Program reference ID.
+ * This type contains shipping information for a fulfillment, including the shipping carrier, the shipping service option, the shipment destination, and the international shipping provider reference ID.
  */
 export type ShippingStep = {
     /**
-     * The unique identifier of the shipping carrier being used to ship the line item. <br><br><span class="tablenote"><strong>Note:</strong> The Trading API's <a href="https://developer.ebay.com/devzone/XML/docs/Reference/eBay/GeteBayDetails.html " target="_blank">GeteBayDetails</a> call can be used to retrieve the latest shipping carrier and shipping service option enumeration values.</span>
+     * The unique identifier of the shipping carrier being used to ship the line item. <br><br><span class="tablenote"><strong>Note:</strong> The Metadata API's <a href="/develop/api/sell/metadata_api#sell-metadata_api-shipping:marketplace-getshippingcarriers " target="_blank">getShippingCarriers</a> method can be used to retrieve the latest shipping carrier codes for a marketplace/country.</span>
      */
     shippingCarrierCode: string;
     /**
-     * The unique identifier of the shipping service option being used to ship the line item.<br><br><span class="tablenote"><strong>Note:</strong> Use the Trading API's <strong>GeteBayDetails</strong> call to retrieve the latest shipping carrier and shipping service option enumeration values. When making the <a href="/devzone/XML/docs/Reference/eBay/GeteBayDetails.html " target="_blank">GeteBayDetails</a> call, include the <strong>DetailName</strong> field in the request payload and set its value to <code>ShippingServiceDetails</code>. Each valid shipping service option (returned in <strong>ShippingServiceDetails.ShippingService</strong> field) and corresponding shipping carrier (returned in <strong>ShippingServiceDetails.ShippingCarrier</strong> field) is returned in response payload.</span>
+     * The unique identifier of the shipping service option being used to ship the line item.<br><br><span class="tablenote"><strong>Note:</strong> Use the Metadata API's <a href="/develop/api/sell/metadata_api#sell-metadata_api-shipping:marketplace-getshippingservices" target="_blank">getShippingServices</a> method to retrieve the latest shipping service codes for a marketplace/country.</span>
      */
     shippingServiceCode: string;
     /**
-     * This container consists of shipping and contact information about the individual or organization to whom the fulfillment package will be shipped.<br><span class="tablenote"><strong>Note:</strong> When <strong>FulfillmentInstructionsType</strong> is <code>FULFILLED_BY_EBAY</code>, there will be no <strong>shipTo</strong> address displayed.</span><br><span class="tablenote"><strong>Note:</strong> For Digitally Delivered Goods (DDG), this address is the same as the Buyer's Registration Address.</span><br><span class="tablenote"><strong>Note:</strong> For a Global Shipping Program shipment, this is the address of the international shipping provider's domestic warehouse. The international shipping provider is responsible for delivery to the final destination address. For more information, see <a href="/api-docs/user-guides/static/trading-user-guide/global-shipping-addressing.html" target="_blank">Addressing Shipments</a>.</span>
+     * This container consists of shipping and contact information about the individual or organization to whom the fulfillment package will be shipped.<br><span class="tablenote"><strong>Note:</strong> When <strong>FulfillmentInstructionsType</strong> is <code>FULFILLED_BY_EBAY</code>, there will be no <strong>shipTo</strong> address displayed.</span><br><span class="tablenote"><strong>Note:</strong> For digital items, this address is the same as the Buyer's Registration Address.</span><br><span class="tablenote"><strong>Note:</strong> For an eBay International Shipping shipment, this is the address of the international shipping provider's domestic warehouse. The international shipping provider is responsible for delivery to the final destination address.</span>
      */
     shipTo: ExtendedContact;
     /**
-     * This is the unique identifer of the Global Shipping Program (GSP) shipment. This field is only returned if the line item is being shipped via GSP (the value of the <strong>fulfillmentStartInstructions.ebaySupportedFulfillment</strong> field will be <code>true</code>. The international shipping provider uses the <strong>shipToReferenceId</strong> value as the primary reference number to retrieve the relevant details about the buyer, the order, and the fulfillment, so the shipment can be completed. <br><br>Sellers must include this value on the shipping label immediately above the street address of the international shipping provider. <br><br>Example: "Reference #1234567890123456" <br><br><span class="tablenote"><strong>Note:</strong> This value is the same as the <strong>ShipToAddress.ReferenceID</strong> value returned by the Trading API's GetOrders call.</span>
+     * This is the unique identifier that may be needed for the shipping label if the order is going through an eBay-intermediated international shipping program. This field is generally returned if the <strong>fulfillmentStartInstructions.ebaySupportedFulfillment</strong> field is returned as <code>true</code>. The international shipping provider uses the <strong>shipToReferenceId</strong> value as the primary reference number to retrieve the relevant details about the buyer, the order, and the fulfillment, so the shipment can be completed. <br><br>Sellers must include this value on the shipping label immediately above the street address of the international shipping provider.
      */
     shipToReferenceId?: string;
 };
@@ -2085,7 +1983,7 @@ export type SimpleAmount = {
 };
 
 /**
- * This enumerated type defines the listing formats for which a line item may be sold. | - **AUCTION**: This enumeration value indicates that the line item was purchased through an auction listing. Note that this value will be returned even if the buyer purchases the item through the 'Buy it Now' feature or if the buyer proposes and the seller accepts a 'Best Offer' for the auction item. Both the 'Buy it Now' and 'Best Offer' features get turned off on the listing as soon as the active auction listing has at least one qualifying bid. - **FIXED_PRICE**: This enumeration value indicates that the line item was purchased through a fixed-price listing. Note that this value will be returned whether the buyer purchases the item at the 'Fixed Price' or if the buyer proposes and the seller accepts a 'Best Offer' price. The 'Buy it Now' feature is not applicable to fixed-price listings. With fixed-price listings, buyer may purchase multiple units of the same line item if inventory is available. - **OTHER**: This enumeration value may be returned if the listing type cannot be determined by eBay. - **SECOND_CHANCE_OFFER**: This enumeration value indicates that the line item was purchased through a 'Second Chance Offer'. Sellers can propose a 'Second Chance Offer' to a non-winning bidder on an ended auction listing when either the winning bidder has failed to pay for an item or if the seller has more inventory of the auction item. A seller can create a 'Second Chance Offer' immediately after a listing ends, all the way up to 60 days after the end of the listing. A 'Second Chance Offer' can be proposed through the eBay UI, or the seller also can use the <strong>AddSecondChanceItem</strong> call of the Trading API. Based on the seller's preference, a prospective buyer can have up to seven days to make a decision on purchasing the item.
+ * This enumerated type defines the listing formats for which a line item may be sold. | - **AUCTION**: This enumeration value indicates that the line item was purchased through an auction listing. Note that this value will be returned even if the buyer purchases the item through the 'Buy it Now' feature or if the buyer proposes and the seller accepts a 'Best Offer' for the auction item. Both the 'Buy it Now' and 'Best Offer' features get turned off on the listing as soon as the active auction listing has at least one qualifying bid. - **FIXED_PRICE**: This enumeration value indicates that the line item was purchased through a fixed-price listing. Note that this value will be returned whether the buyer purchases the item at the 'Fixed Price' or if the buyer proposes and the seller accepts a 'Best Offer' price. The 'Buy it Now' feature is not applicable to fixed-price listings. With fixed-price listings, a buyer may purchase multiple units of the same line item if inventory is available. - **OTHER**: This enumeration value may be returned if the listing type cannot be determined by eBay. - **SECOND_CHANCE_OFFER**: This enumeration value indicates that the line item was purchased through a 'Second Chance Offer'. Sellers can propose a 'Second Chance Offer' to a non-winning bidder on an ended auction listing when either the winning bidder has failed to pay for an item or if the seller has more inventory of the auction item. A seller can create a 'Second Chance Offer' immediately after a listing ends, all the way up to 60 days after the end of the listing. A 'Second Chance Offer' can be proposed through the eBay UI, or the seller also can use the <strong>AddSecondChanceItem</strong> call of the Trading API. Based on the seller's preference, a prospective buyer can have up to seven days to make a decision on purchasing the item.
  */
 export type SoldFormatEnum = 'AUCTION' | 'FIXED_PRICE' | 'OTHER' | 'SECOND_CHANCE_OFFER';
 
@@ -2144,17 +2042,17 @@ export type TaxIdentifier = {
 };
 
 /**
- * This enumeration type defines the different tax identification types being used by buyers. This includes Spanish, Italian, and Guatamalan buyers, as well as buyers from other countries using a value-added tax identifier number (VATIN). | - **CODICE_FISCALE**: This value indicates that the <strong>taxpayerId</strong> value is a Codice Fiscale ID, which is an identifier used by the Italian government to identify taxpayers in Italy. - **CURP**: This value indicates that the <strong>taxpayerId</strong> value is a CURP number, which is one identifier used by the Mexican tax authorities (SAT) to identify taxpayers in Mexico. In Spanish, this ID is known as the 'Clave Ãšnica de Registro de PoblaciÃ³n'. - **DNI**: This value indicates that the <strong>taxpayerId</strong> value is a Spanish National Identity Number, which is one identifier used by the Spanish government to identify taxpayers in Spain. In Spanish, this ID is known as the 'Documento nacional de identidad'. The other tax identifier for Spanish residents is the NIE number, or 'Numero de Identidad de Extranjero'. - **NIE**: This value indicates that the <strong>taxpayerId</strong> value is a NIE Number, which is one identifier used by the Spanish government to identify taxpayers in Spain. 'NIE' stands for 'Numero de Identidad de Extranjero'. The other tax identifier for Spanish residents is the DNI number, or 'Documento nacional de identidad'. Spanish residents can also be identified by their Spanish VAT (Value-Added Tax) number, which is also called the 'Numero de Identificacion Fiscal' or NIF. - **NIF**: This value indicates that the <strong>taxpayerId</strong> value is an NIF Number, which is also known as their Spanish VAT (Value-Added Tax) number. 'NIF' stands for 'Numero de Identificacion Fiscal'. Spanish residents can also be identified by their DNI ('Documento nacional de identidad') number or their NIE ('Numero de Identidad de Extranjero') number. - **NIT**: This value indicates that the <strong>taxpayerId</strong> value is a NIT number, which is an identifier used by the Guatemalan government to identify taxpayers in Guatemala. In Spanish, this ID is known as the 'Numero de identificacion tributaria'. - **RFC**: This value indicates taxpayerId value is a RFC number, which is one identifier used by the Mexican tax authorities (SAT) to identify taxpayers in Mexico. In Spanish, this ID is known as the 'Registro Federal de Contribuyentes'. - **RUT**: This value indicates that the <strong>taxpayerId</strong> value is a Tax Registration Number, which is an identifier used by the Chileans government to identify taxpayers in Chile. In Spanish, this ID is known as the 'Rol Ãšnico Tributario'. - **VATIN**: This value indicates that the <strong>taxpayerId</strong> value is a VATIN number, which is the value-added tax identification number for the buyer. This identifier is used for value added tax purposes in many countries, including the countries of the European Union.
+ * This enumeration type defines the different tax identification types being used by buyers. This includes Spanish, Italian, and Guatemalan buyers, as well as buyers from other countries using a value-added tax identifier number (VATIN). | - **CODICE_FISCALE**: This value indicates that the <strong>taxpayerId</strong> value is a Codice Fiscale ID, which is an identifier used by the Italian government to identify taxpayers in Italy. - **CURP**: This value indicates that the <strong>taxpayerId</strong> value is a CURP number, which is one identifier used by the Mexican tax authorities (SAT) to identify taxpayers in Mexico. In Spanish, this ID is known as the 'Clave Ãšnica de Registro de PoblaciÃ³n'. - **DNI**: This value indicates that the <strong>taxpayerId</strong> value is a Spanish National Identity Number, which is one identifier used by the Spanish government to identify taxpayers in Spain. In Spanish, this ID is known as the 'Documento nacional de identidad'. The other tax identifier for Spanish residents is the NIE number, or 'Numero de Identidad de Extranjero'. - **NIE**: This value indicates that the <strong>taxpayerId</strong> value is an NIE Number, which is one identifier used by the Spanish government to identify taxpayers in Spain. 'NIE' stands for 'Numero de Identidad de Extranjero'. The other tax identifier for Spanish residents is the DNI number, or 'Documento nacional de identidad'. Spanish residents can also be identified by their Spanish VAT (Value-Added Tax) number, which is also called the 'Numero de Identificacion Fiscal' or NIF. - **NIF**: This value indicates that the <strong>taxpayerId</strong> value is an NIF Number, which is also known as their Spanish VAT (Value-Added Tax) number. 'NIF' stands for 'Numero de Identificacion Fiscal'. Spanish residents can also be identified by their DNI ('Documento nacional de identidad') number or their NIE ('Numero de Identidad de Extranjero') number. - **NIT**: This value indicates that the <strong>taxpayerId</strong> value is a NIT number, which is an identifier used by the Guatemalan government to identify taxpayers in Guatemala. In Spanish, this ID is known as the 'Numero de identificacion tributaria'. - **RFC**: This value indicates that the taxpayerId value is an RFC number, which is one identifier used by the Mexican tax authorities (SAT) to identify taxpayers in Mexico. In Spanish, this ID is known as the 'Registro Federal de Contribuyentes'. - **RUT**: This value indicates that the <strong>taxpayerId</strong> value is a Tax Registration Number, which is an identifier used by the Chilean government to identify taxpayers in Chile. In Spanish, this ID is known as the 'Rol Ãšnico Tributario'. - **VATIN**: This value indicates that the <strong>taxpayerId</strong> value is a VATIN number, which is the value-added tax identification number for the buyer. This identifier is used for value added tax purposes in many countries, including the countries of the European Union.
  */
 export type TaxIdentifierTypeEnum = 'CODICE_FISCALE' | 'CURP' | 'DNI' | 'NIE' | 'NIF' | 'NIT' | 'RFC' | 'RUT' | 'VATIN';
 
 /**
- * This enumeration type defines the sales tax types that may be collected by eBay and remitted to the appropriate taxing authority for a given line item in an order. Although not all sales tax is subject to be collected and remitted by eBay, this type is only used by the <strong>eBayCollectAndRemitTaxes</strong> container, so all of these tax types will be subject to 'Collect and Remit'. | - **STATE_SALES_TAX**: This enumeration value indicates that US state sales tax was charged to the buyer against the order line item. EBay now calculates, collects, and remits sales tax to the proper taxing authorities in all 50 states and Washington, DC. â€” any sales tax rate set up by the seller for the buyer's state will be ignored. However, sellers may continue to set sales tax rates for the following US territories: <ul><li>American Samoa (AS)</li><li>Guam (GU)</li><li>Northern Mariana Islands (MP)</li><li>Palau (PW)</li><li>US Virgin Islands (VI)</li></ul> - **PROVINCE_SALES_TAX**: This enumeration value indicates that provincial sales tax was charged to the buyer against the order line item. In provinces that mandate sales tax, any sales tax rate set up by the seller for the buyer's province will be ignored, and the seller is not involved with the collection of this tax at all. - **REGION**: This enumeration value indicates that regional sales tax was charged to the buyer against the order line item. In regions that mandate sales tax, any sales tax rate set up by the seller for the buyer's region will be ignored, and the seller is not involved with the collection of this tax at all. - **VAT**: This enumeration value indicates that Value-Added tax (VAT) was charged to the buyer against the order line item. VAT is not applicable in all countries, including the United States. - **GST**: This enumeration value indicates that a Goods and Services Tax was charged to the buyer against the order line item. This tax type applies to: <ul><li>Australia and New Zealand: this is an import tax charged to buyers outside of these two countries</li><li>Canada: GST indicates that a Federal Sales Tax was charged to the buyer against the order line item. Depending on the province this can be either Goods and Services Tax (GST) or Harmonized Sales Tax (HST).<li>Jersey: this is a transactional tax on sales of goods and services supplied.</li></ul> - **ELECTRONIC_RECYCLING_FEE**: This enumeration value indicates that an Electronic Recycling Fee was charged to the buyer against the order line item. This fee is imposed on the retail sale or lease of certain electronic products that have been identified as covered electronic devices (CEDs). This is only available when <strong>fieldGroups</strong> is set to <code>TAX_BREAKDOWN</code>. - **MATTRESS_RECYCLING_FEE**: This enumeration value indicates that a mattress waste recycling fee was charged to the buyer against the order line item for each mattress, box spring, foundation, and base sold. This recycling fee is per piece. This is only available when <strong>fieldGroups</strong> is set to <code>TAX_BREAKDOWN</code>. - **ADDITIONAL_FEE**: This enumeration value indicates that an additional recycling fee was charged to the buyer against the order line item. This is only available when <strong>fieldGroups</strong> is set to <code>TAX_BREAKDOWN</code>. - **BATTERY_RECYCLING_FEE**: This enumeration value indicates that the battery recycling fee was charged to the buyer against the order line item. This is only available when <strong>fieldGroups</strong> is set to <code>TAX_BREAKDOWN</code>. - **TIRE_RECYCLING_FEE**: This enumeration value indicates that the tire recycling fee was charged to the buyer against the order line item. This is only available when <strong>fieldGroups</strong> is set to <code>TAX_BREAKDOWN</code>. - **WHITE_GOODS_DISPOSABLE_TAX**: This enumeration value indicates that the disposal tax for white goods was charged to the buyer against the order line item (White Goods Disposal Tax). White goods includes items like refrigerators, ranges, water heaters, freezers, unit air conditioners, washing machines, clothes dryers, and other similar domestic and commercial large appliances. This is only available when <strong>fieldGroups</strong> is set to <code>TAX_BREAKDOWN</code>. - **IMPORT_VAT**: This enumeration value indicates that the Value-Added Tax (VAT) was charged to the buyer against an imported order line item (only applies to international orders). VAT is not applicable in all countries, including the United States. - **SST**: This enumeration value indicates that a Sales & Service Tax was charged to the buyer against the order line item. SST only applies to Malaysia.
+ * This enumeration type defines the sales tax types that may be collected by eBay and remitted to the appropriate taxing authority for a given line item in an order. Although not all sales tax is subject to be collected and remitted by eBay, this type is only used by the <strong>eBayCollectAndRemitTaxes</strong> container, so all of these tax types will be subject to 'Collect and Remit'. | - **STATE_SALES_TAX**: This enumeration value indicates that US state sales tax was charged to the buyer against the order line item. EBay now calculates, collects, and remits sales tax to the proper taxing authorities in all 50 states and Washington, DC. â€” any sales tax rate set up by the seller for the buyer's state will be ignored. However, sellers may continue to set sales tax rates for the following US territories: <ul><li>American Samoa (AS)</li><li>Guam (GU)</li><li>Northern Mariana Islands (MP)</li><li>Palau (PW)</li><li>US Virgin Islands (VI)</li></ul> - **PROVINCE_SALES_TAX**: This enumeration value indicates that provincial sales tax was charged to the buyer against the order line item. In provinces that mandate sales tax, any sales tax rate set up by the seller for the buyer's province will be ignored, and the seller is not involved with the collection of this tax at all. - **REGION**: This enumeration value indicates that regional sales tax was charged to the buyer against the order line item. In regions that mandate sales tax, any sales tax rate set up by the seller for the buyer's region will be ignored, and the seller is not involved with the collection of this tax at all. - **VAT**: This enumeration value indicates that Value-Added tax (VAT) was charged to the buyer against the order line item. VAT is not applicable in all countries, including the United States. - **GST**: This enumeration value indicates that a Goods and Services Tax was charged to the buyer against the order line item. This tax type applies to: <ul><li>Australia and New Zealand: this is an import tax charged to buyers outside of these two countries</li><li>Canada: GST indicates that a Federal Sales Tax was charged to the buyer against the order line item. Depending on the province this can be either Goods and Services Tax (GST) or Harmonized Sales Tax (HST).<li>Jersey: this is a transactional tax on sales of goods and services supplied.</li></ul> - **ELECTRONIC_RECYCLING_FEE**: This enumeration value indicates that an Electronic Recycling Fee was charged to the buyer against the order line item. This fee is imposed on the retail sale or lease of certain electronic products that have been identified as covered electronic devices (CEDs). This is only available when <strong>fieldGroups</strong> is set to <code>TAX_BREAKDOWN</code>. - **MATTRESS_RECYCLING_FEE**: This enumeration value indicates that a mattress waste recycling fee was charged to the buyer against the order line item for each mattress, box spring, foundation, and base sold. This recycling fee is per piece. This is only available when <strong>fieldGroups</strong> is set to <code>TAX_BREAKDOWN</code>. - **ADDITIONAL_FEE**: This enumeration value indicates that an additional recycling fee was charged to the buyer against the order line item. This is only available when <strong>fieldGroups</strong> is set to <code>TAX_BREAKDOWN</code>. - **BATTERY_RECYCLING_FEE**: This enumeration value indicates that the battery recycling fee was charged to the buyer against the order line item. This is only available when <strong>fieldGroups</strong> is set to <code>TAX_BREAKDOWN</code>. - **TIRE_RECYCLING_FEE**: This enumeration value indicates that the tire recycling fee was charged to the buyer against the order line item. This is only available when <strong>fieldGroups</strong> is set to <code>TAX_BREAKDOWN</code>. - **WHITE_GOODS_DISPOSABLE_TAX**: This enumeration value indicates that the disposal tax for white goods was charged to the buyer against the order line item (White Goods Disposal Tax). White goods include items like refrigerators, ranges, water heaters, freezers, unit air conditioners, washing machines, clothes dryers, and other similar domestic and commercial large appliances. This is only available when <strong>fieldGroups</strong> is set to <code>TAX_BREAKDOWN</code>. - **IMPORT_VAT**: This enumeration value indicates that the Value-Added Tax (VAT) was charged to the buyer against an imported order line item (only applies to international orders). VAT is not applicable in all countries, including the United States. - **SST**: This enumeration value indicates that a Sales & Service Tax was charged to the buyer against the order line item. SST only applies to Malaysia.
  */
 export type TaxTypeEnum = 'STATE_SALES_TAX' | 'PROVINCE_SALES_TAX' | 'REGION' | 'VAT' | 'GST' | 'ELECTRONIC_RECYCLING_FEE' | 'MATTRESS_RECYCLING_FEE' | 'ADDITIONAL_FEE' | 'BATTERY_RECYCLING_FEE' | 'TIRE_RECYCLING_FEE' | 'WHITE_GOODS_DISPOSABLE_TAX' | 'IMPORT_VAT' | 'SST';
 
 /**
- * This type is used for seller provided shipment tracking information.
+ * This type is used for seller-provided shipment tracking information.
  */
 export type TrackingInfo = {
     /**
@@ -2170,14 +2068,9 @@ export type TrackingInfo = {
 /**
  * This type is used by the request payload of the <strong>updateEvidence</strong> method. The <strong>updateEvidence</strong> method is used to update an existing evidence set against a payment dispute with one or more evidence files.
  */
-export type UpdateEvidencePaymentDisputeRequest = ProcessEvidencePaymentDisputeRequest & {
+export type UpdateEvidencePaymentDisputeRequest = {
     /**
-     * The unique identifier of the evidence set that is being updated with new evidence files. This ID is returned under the evidence array in the getPaymentDispute response.
-     */
-    evidenceId: string;
-} & {
-    /**
-     * The unique identifier of the evidence set that is being updated with new evidence files.<br><br> This ID is returned under the <strong>evidence</strong> array in the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-payment_dispute-getpaymentdispute" target="_blank ">getPaymentDispute</a> response.
+     * The unique identifier of the evidence set that is being updated with one or more new evidence files.<br><br> This ID is returned under the <strong>evidence</strong> array in the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-payment_dispute-getpaymentdispute" target="_blank ">getPaymentDispute</a> response.
      */
     evidenceId: string;
     /**
@@ -2195,50 +2088,50 @@ export type UpdateEvidencePaymentDisputeRequest = ProcessEvidencePaymentDisputeR
 };
 
 /**
- * Error reponse with all error details in COS/ETS format.
+ * This type is used if one or more errors or warnings are triggered by a call to an API operation.
  */
 export type ErrorResponse = {
     errors?: Array<ErrorDetail>;
 };
 
 /**
- * An instance of an error or warning as defined by COS/ETS standard's ErrorData - https://github.corp.ebay.com/commerceos/cos-error-and-exceptions/blob/v3.0.0/error-and-exception-handling.md#5-binding-errors-to-a-service-response. It corresponds to Java implementation - https://github.corp.ebay.com/commerceos/cos-error/blob/master/src/main/java/com/ebay/cos/raptor/error/v3/ErrorDetailV3.java
+ * This type is used to provide details on an error or warning that occurred after a call to an API operation.
  */
 export type ErrorDetail = {
     /**
-     * uniquely identifying the error within its Domain.
+     * The unique identifier of the error.
      */
     errorId?: number;
     /**
-     * The domain your service/application is in
+     * The name for the primary domain where the error occurred.
      */
     domain?: string;
     /**
-     * Name of the subsystem or subdivision of the domain
+     * The name for the subdomain where the error occurred.
      */
     subdomain?: string;
     /**
-     * The error's type, with allowed values APPLICATION, BUSINESS, or REQUEST
+     * This field indicates whether the error is an application error, a request error, or a business logic error.
      */
     category?: string;
     /**
-     * A device agnostic message that is end user and app developer friendly. It should explain what the error or warning is, and how it can be fixed (in a general sense). The value MUST be limited to 50 or fewer characters. If applicable, it must also be localized in the end user's requested locale. Refer to Section 6, Error Message Content and Localization.
+     * The error message, which often contains information on how to correct the problem.
      */
     message?: string;
     /**
-     * An expanded version of message that SHOULD be limited to about 100-200 characters.
+     * The long version of the error message.
      */
     longMessage?: string;
     /**
-     * Identifies specific request elements associated with the error, if any. inputRefId's response is format specific. For XML, use XPath notation. For JSON, use JSONPath notation.
+     * An array of one or more request elements most closely associated with the error.
      */
     inputRefIds?: Array<string>;
     /**
-     * Identifies specific response elements associated with the error, if any. Path format is the same as inputRefId.
+     * An array of one or more response elements most closely associated with the error.
      */
     outputRefIds?: Array<string>;
     /**
-     * Used to specify information relevant to the end user/client.
+     * An array of name/value pairs that describe details of the error condition.
      */
     parameters?: Array<ErrorParameter>;
 };
@@ -2258,54 +2151,7 @@ export type UploadEvidenceFilePaymentDisputeResponse = {
 };
 
 /**
- * The vase type for evidence processing requests.
- */
-export type ProcessEvidencePaymentDisputeRequest = {
-    /**
-     * This array is used to specify one or more evidence files that will be added to or update the evidence set associated with a payment dispute.
-     */
-    files?: Array<FileEvidence>;
-    /**
-     * This array identifies the order line item(s) for which the evidence file(s) will be applicable. These values are returned under the evidenceRequests.lineItems array in the getPaymentDispute response.
-     */
-    lineItems?: Array<OrderLineItems>;
-    evidenceType?: EvidenceTypeEnum;
-};
-
-/**
- * An external identifier associated with the buyer.
- */
-export type ExternalId = {
-    /**
-     * The unique external key.
-     */
-    externalKey?: string;
-    /**
-     * The type of the external identifier.
-     */
-    externalIdType?: string;
-    /**
-     * Additional key-value attributes associated with this external identifier.
-     */
-    attributes?: Array<Attribute>;
-};
-
-/**
- * A key-value metadata attribute. Replaces com.ebay.order.common.v1.Attribute to remove the external OrderTypes library dependency.
- */
-export type Attribute = {
-    /**
-     * The attribute name.
-     */
-    name?: string;
-    /**
-     * The attribute value.
-     */
-    value?: string;
-};
-
-/**
- * This type contains the details for creating an additional shipping fulfillment for an order that is being shipped in multiple packages.
+ * This type contains the details for creating an additional shipping fulfillment for an order that is being shipped in multiple packages. The additional shipping fulfillment is always created as a new fulfillment that coexists with the existing fulfillments for the order.
  */
 export type ShippingTrackingDetails = {
     /**
@@ -2384,7 +2230,7 @@ export type GetOrderData = {
     };
     query?: {
         /**
-         * This parameter lets you control what is returned in the response.<br><br><span class="tablenote"><strong>Note:</strong> The only presently supported value is <code>TAX_BREAKDOWN</code>. This field group adds addition fields to the response that return a breakdown of taxes and fees.</span>
+         * This parameter lets you control what is returned in the response.<br><br><span class="tablenote"><strong>Note:</strong> The only presently supported value is <code>TAX_BREAKDOWN</code>. This field group adds additional fields to the response that return a breakdown of taxes and fees.</span>
          */
         fieldGroups?: 'TAX_BREAKDOWN';
     };
@@ -2410,7 +2256,7 @@ export type GetOrderError = GetOrderErrors[keyof GetOrderErrors];
 
 export type GetOrderResponses = {
     /**
-     * Success
+     * OK
      */
     200: Order;
 };
@@ -2422,15 +2268,15 @@ export type GetOrdersData = {
     path?: never;
     query?: {
         /**
-         * One or more comma-separated criteria for narrowing down the collection of orders returned by this call. These criteria correspond to specific fields in the response payload. Multiple filter criteria combine to further restrict the results. <br><br><span class="tablenote"><strong>Note:</strong> <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-order-getorders" target="_blank">getOrders</a> can return orders up to two years old. Do not set the <code>creationdate</code> filter to a date beyond two years in the past.</span><br><span class="tablenote"><strong>Note:</strong> If the <strong>orderIds</strong> parameter is included in the request, the <strong>filter</strong> parameter will be ignored.</span><br>The available criteria are as follows: <dl> <dt><code><strong>creationdate</strong></code></dt> <dd>The time period during which qualifying orders were created (the <strong>orders.creationDate</strong> field). In the URI, this is expressed as a starting timestamp, with or without an ending timestamp (in brackets). The timestamps are in <a href="https://www.iso.org/iso-8601-date-and-time-format.html " title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> format, which uses the 24-hour Universal Coordinated Time (UTC) clock.For example: <ul> <li><code>creationdate:[2016-02-21T08:25:43.511Z..]</code> identifies orders created on or after the given timestamp.</li> <li><code>creationdate:[2016-02-21T08:25:43.511Z..2016-04-21T08:25:43.511Z]</code> identifies orders created between the given timestamps, inclusive.</li> </ul> </dd> <dt><code><strong>lastmodifieddate</strong></code></dt> <dd>The time period during which qualifying orders were last modified (the <strong>orders.modifiedDate</strong> field).  In the URI, this is expressed as a starting timestamp, with or without an ending timestamp (in brackets). The timestamps are in <a href="https://www.iso.org/iso-8601-date-and-time-format.html " title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> format, which uses the 24-hour Universal Coordinated Time (UTC) clock.For example: <ul> <li><code>lastmodifieddate:[2016-05-15T08:25:43.511Z..]</code> identifies orders modified on or after the given timestamp.</li> <li><code>lastmodifieddate:[2016-05-15T08:25:43.511Z..2016-05-31T08:25:43.511Z]</code> identifies orders modified between the given timestamps, inclusive.</li> </ul> <span class="tablenote"><strong>Note:</strong> If <strong>creationdate</strong> and <strong>lastmodifieddate</strong> are both included, only <strong>creationdate</strong> is used.</span> <br></dd> <dt><code><strong>orderfulfillmentstatus</strong></code></dt> <dd>The degree to which qualifying orders have been shipped (the <strong>orders.orderFulfillmentStatus</strong> field). In the URI, this is expressed as one of the following value combinations: <ul> <li><code>orderfulfillmentstatus:{NOT_STARTED|IN_PROGRESS}</code> specifies orders for which no shipping fulfillments have been started, plus orders for which at least one shipping fulfillment has been started but not completed.</li> <li><code>orderfulfillmentstatus:{FULFILLED|IN_PROGRESS}</code> specifies orders for which all shipping fulfillments have been completed, plus orders for which at least one shipping fulfillment has been started but not completed.</li> </ul> <span class="tablenote"><strong>Note:</strong> The values <code>NOT_STARTED</code>, <code>IN_PROGRESS</code>, and <code>FULFILLED</code> can be used in various combinations, but only the combinations shown here are currently supported.</span> </dd> </dl> Here is an example of a <strong>getOrders</strong> call using all of these filters: <br> <pre>GET https://api.ebay.com/sell/v1/order?<br>filter=<strong>creationdate</strong>:%5B2016-03-21T08:25:43.511Z..2016-04-21T08:25:43.511Z%5D,<br><strong>lastmodifieddate</strong>:%5B2016-05-15T08:25:43.511Z..%5D,<br><strong>orderfulfillmentstatus</strong>:%7BNOT_STARTED%7CIN_PROGRESS%7D</pre> <span class="tablenote"><strong>Note:</strong> This call requires that certain special characters in the URI query string be percent-encoded: <br> &nbsp;&nbsp;&nbsp;&nbsp;<code>[</code> = <code>%5B</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>]</code> = <code>%5D</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>{</code> = <code>%7B</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>|</code> = <code>%7C</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>}</code> = <code>%7D</code> <br> This query filter example uses these codes.</span>
+         * One or more comma-separated criteria for narrowing down the collection of orders returned by this method. These criteria correspond to specific fields in the response payload. Multiple filter criteria combine to further restrict the results. <br><br><span class="tablenote"><strong>Note:</strong> <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-order-getorders" target="_blank">getOrders</a> can return orders up to two years old. Do not set the <code>creationdate</code> filter to a date beyond two years in the past.</span><br><span class="tablenote"><strong>Note:</strong> If the <strong>orderIds</strong> parameter is included in the request, the <strong>filter</strong> parameter will be ignored.</span><br>The available criteria are as follows: <dl> <dt><code><strong>creationdate</strong></code></dt> <dd>The time period during which qualifying orders were created (the <strong>orders.creationDate</strong> field). In the URI, this is expressed as a starting timestamp, with or without an ending timestamp (in brackets). The timestamps are in <a href="https://www.iso.org/iso-8601-date-and-time-format.html " title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> format, which uses the 24-hour Universal Coordinated Time (UTC) clock. For example: <ul> <li><code>creationdate:[2016-02-21T08:25:43.511Z..]</code> identifies orders created on or after the given timestamp.</li> <li><code>creationdate:[2016-02-21T08:25:43.511Z..2016-04-21T08:25:43.511Z]</code> identifies orders created between the given timestamps, inclusive.</li> </ul> </dd> <dt><code><strong>lastmodifieddate</strong></code></dt> <dd>The time period during which qualifying orders were last modified (the <strong>orders.modifiedDate</strong> field).  In the URI, this is expressed as a starting timestamp, with or without an ending timestamp (in brackets). The timestamps are in <a href="https://www.iso.org/iso-8601-date-and-time-format.html " title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> format, which uses the 24-hour Universal Coordinated Time (UTC) clock. For example: <ul> <li><code>lastmodifieddate:[2016-05-15T08:25:43.511Z..]</code> identifies orders modified on or after the given timestamp.</li> <li><code>lastmodifieddate:[2016-05-15T08:25:43.511Z..2016-05-31T08:25:43.511Z]</code> identifies orders modified between the given timestamps, inclusive.</li> </ul> <span class="tablenote"><strong>Note:</strong> If <strong>creationdate</strong> and <strong>lastmodifieddate</strong> are both included, only <strong>creationdate</strong> is used.</span> <br></dd> <dt><code><strong>orderfulfillmentstatus</strong></code></dt> <dd>The degree to which qualifying orders have been shipped (the <strong>orders.orderFulfillmentStatus</strong> field). In the URI, this is expressed as one of the following value combinations: <ul> <li><code>orderfulfillmentstatus:{NOT_STARTED|IN_PROGRESS}</code> specifies orders for which no shipping fulfillments have been started, plus orders for which at least one shipping fulfillment has been started but not completed.</li> <li><code>orderfulfillmentstatus:{FULFILLED|IN_PROGRESS}</code> specifies orders for which all shipping fulfillments have been completed, plus orders for which at least one shipping fulfillment has been started but not completed.</li> </ul> <span class="tablenote"><strong>Note:</strong> The values <code>NOT_STARTED</code>, <code>IN_PROGRESS</code>, and <code>FULFILLED</code> can be used in various combinations, but only the combinations shown here are currently supported.</span> </dd> </dl> Here is an example of a <strong>getOrders</strong> method using all of these filters: <br> <pre>GET https://api.ebay.com/sell/v1/order?<br>filter=<strong>creationdate</strong>:%5B2016-03-21T08:25:43.511Z..2016-04-21T08:25:43.511Z%5D,<br><strong>lastmodifieddate</strong>:%5B2016-05-15T08:25:43.511Z..%5D,<br><strong>orderfulfillmentstatus</strong>:%7BNOT_STARTED%7CIN_PROGRESS%7D</pre> <span class="tablenote"><strong>Note:</strong> This method requires that certain special characters in the URI query string be percent-encoded: <br> &nbsp;&nbsp;&nbsp;&nbsp;<code>[</code> = <code>%5B</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>]</code> = <code>%5D</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>{</code> = <code>%7B</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>|</code> = <code>%7C</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>}</code> = <code>%7D</code> <br> This query filter example uses these codes.</span>
          */
         filter?: string;
         /**
-         * The number of orders to return per page of the result set. Use this parameter in conjunction with the <strong>offset</strong> parameter to control the pagination of the output. <br><br>For example, if <strong>offset</strong> is set to <code>10</code> and <strong>limit</strong> is set to <code>10</code>, the call retrieves orders 11 through 20 from the result set. <br><br> If a limit is not set, the <strong>limit</strong> defaults to 50 and returns up to 50 orders. If a requested limit is more than 200, the call fails and returns an error.<br ><br> <span class="tablenote"><strong>Note:</strong> This feature employs a zero-based list, where the first item in the list has an offset of <code>0</code>. If the <strong>orderIds</strong> parameter is included in the request, this parameter will be ignored.</span> <br> <strong>Maximum:</strong> <code>200</code> <br> <strong>Default:</strong> <code>50</code>
+         * The number of orders to return per page of the result set. Use this parameter in conjunction with the <strong>offset</strong> parameter to control the pagination of the output. <br><br>For example, if <strong>offset</strong> is set to <code>10</code> and <strong>limit</strong> is set to <code>10</code>, the method retrieves orders 11 through 20 from the result set. <br><br> If a limit is not set, the <strong>limit</strong> defaults to 50 and returns up to 50 orders. If a requested limit is more than 200, the method fails and returns an error.<br ><br> <span class="tablenote"><strong>Note:</strong> This feature employs a zero-based list, where the first item in the list has an offset of <code>0</code>. If the <strong>orderIds</strong> parameter is included in the request, this parameter will be ignored.</span> <br> <strong>Maximum:</strong> <code>200</code> <br> <strong>Default:</strong> <code>50</code>
          */
         limit?: string;
         /**
-         * Specifies the number of orders to skip in the result set before returning the first order in the paginated response.  <p>Combine <strong>offset</strong> with the <strong>limit</strong> query parameter to control the items returned in the response. For example, if you supply an <strong>offset</strong> of <code>0</code> and a <strong>limit</strong> of <code>10</code>, the first page of the response contains the first 10 items from the complete list of items retrieved by the call. If <strong>offset</strong> is <code>10</code> and <strong>limit</strong> is <code>20</code>, the first page of the response contains items 11-30 from the complete result set.</p> <p><strong>Default:</strong> 0</p>
+         * Specifies the number of orders to skip in the result set before returning the first order in the paginated response.  <p>Combine <strong>offset</strong> with the <strong>limit</strong> query parameter to control the items returned in the response. For example, if you supply an <strong>offset</strong> of <code>0</code> and a <strong>limit</strong> of <code>10</code>, the first page of the response contains the first 10 items from the complete list of items retrieved by the method. If <strong>offset</strong> is <code>10</code> and <strong>limit</strong> is <code>20</code>, the first page of the response contains items 11-30 from the complete result set.</p> <p><strong>Default:</strong> 0</p>
          */
         offset?: string;
         /**
@@ -2438,7 +2284,7 @@ export type GetOrdersData = {
          */
         orderIds?: string;
         /**
-         * This parameter lets you control what is returned in the response.<br><br><span class="tablenote"><strong>Note:</strong> The only presently supported value is <code>TAX_BREAKDOWN</code>. This field group adds addition fields to the response that return a breakdown of taxes and fees.</span>
+         * This parameter lets you control what is returned in the response.<br><br><span class="tablenote"><strong>Note:</strong> The only presently supported value is <code>TAX_BREAKDOWN</code>. This field group adds additional fields to the response that return a breakdown of taxes and fees.</span>
          */
         fieldGroups?: 'TAX_BREAKDOWN';
     };
@@ -2460,7 +2306,7 @@ export type GetOrdersError = GetOrdersErrors[keyof GetOrdersErrors];
 
 export type GetOrdersResponses = {
     /**
-     * Success
+     * OK
      */
     200: OrderSearchPagedCollection;
 };
@@ -2498,11 +2344,11 @@ export type IssueRefundErrors = {
      */
     401: ErrorResponse;
     /**
-     * Access Forbidden
+     * Forbidden
      */
     403: ErrorResponse;
     /**
-     * Resource Not Found
+     * Not Found
      */
     404: ErrorResponse;
     /**
@@ -2553,7 +2399,7 @@ export type GetShippingFulfillmentsError = GetShippingFulfillmentsErrors[keyof G
 
 export type GetShippingFulfillmentsResponses = {
     /**
-     * Success
+     * OK
      */
     200: ShippingFulfillmentPagedCollection;
 };
@@ -2644,7 +2490,7 @@ export type GetShippingFulfillmentError = GetShippingFulfillmentErrors[keyof Get
 
 export type GetShippingFulfillmentResponses = {
     /**
-     * Success
+     * OK
      */
     200: ShippingFulfillment;
 };
@@ -2682,7 +2528,7 @@ export type GetPaymentDisputeError = GetPaymentDisputeErrors[keyof GetPaymentDis
 
 export type GetPaymentDisputeResponses = {
     /**
-     * Success
+     * OK
      */
     200: PaymentDispute;
 };
@@ -2729,7 +2575,7 @@ export type FetchEvidenceContentError = FetchEvidenceContentErrors[keyof FetchEv
 
 export type FetchEvidenceContentResponses = {
     /**
-     * Success
+     * OK
      */
     200: Blob | File;
 };
@@ -2767,7 +2613,7 @@ export type GetActivitiesError = GetActivitiesErrors[keyof GetActivitiesErrors];
 
 export type GetActivitiesResponses = {
     /**
-     * Success
+     * OK
      */
     200: PaymentDisputeActivityHistory;
 };
@@ -2787,7 +2633,7 @@ export type GetPaymentDisputeSummariesData = {
          */
         buyer_username?: string;
         /**
-         * The <strong>open_date_from</strong> and/or <strong>open_date_to</strong> date filters are used if the seller wishes to retrieve payment disputes opened within a specific date range. A maximum date range that may be set with the <strong>open_date_from</strong> and/or <strong>open_date_to</strong> filters is 90 days. These date filters use the <a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> 24-hour date and time format, and time zone used is Universal Coordinated Time (UTC), also known as Greenwich Mean Time (GMT), or Zulu.<br><br>The <strong>open_date_from</strong> field sets the beginning date of the date range, and can be set as far back as 18 months from the present time. If a <strong>open_date_from</strong> field is used, but a <strong>open_date_to</strong> field is not used, the <strong>open_date_to</strong> value will default to 90 days after the date specified in the <strong>open_date_from</strong> field, or to the present time if less than 90 days in the past.<br><br>The ISO 8601 format looks like this: <em>yyyy-MM-ddThh:mm.ss.sssZ</em>. An example would be <code>2019-08-04T19:09:02.768Z</code>.
+         * The <strong>open_date_from</strong> and/or <strong>open_date_to</strong> date filters are used if the seller wishes to retrieve payment disputes opened within a specific date range. A maximum date range that may be set with the <strong>open_date_from</strong> and/or <strong>open_date_to</strong> filters is 90 days. These date filters use the <a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> 24-hour date and time format, and the time zone used is Universal Coordinated Time (UTC), also known as Greenwich Mean Time (GMT), or Zulu.<br><br>The <strong>open_date_from</strong> field sets the beginning date of the date range, and can be set as far back as 18 months from the present time. If an <strong>open_date_from</strong> field is used, but an <strong>open_date_to</strong> field is not used, the <strong>open_date_to</strong> value will default to 90 days after the date specified in the <strong>open_date_from</strong> field, or to the present time if less than 90 days in the past.<br><br>The ISO 8601 format looks like this: <em>yyyy-MM-ddThh:mm.ss.sssZ</em>. An example would be <code>2019-08-04T19:09:02.768Z</code>.
          */
         open_date_from?: string;
         /**
@@ -2825,7 +2671,7 @@ export type GetPaymentDisputeSummariesError = GetPaymentDisputeSummariesErrors[k
 
 export type GetPaymentDisputeSummariesResponses = {
     /**
-     * Success
+     * OK
      */
     200: DisputeSummaryResponse;
 };
@@ -2873,11 +2719,11 @@ export type ContestPaymentDisputeError = ContestPaymentDisputeErrors[keyof Conte
 
 export type ContestPaymentDisputeResponses = {
     /**
-     * Success
+     * OK
      */
     200: unknown;
     /**
-     * Success
+     * No Content
      */
     204: void;
 };
@@ -2925,11 +2771,11 @@ export type AcceptPaymentDisputeError = AcceptPaymentDisputeErrors[keyof AcceptP
 
 export type AcceptPaymentDisputeResponses = {
     /**
-     * Success
+     * OK
      */
     200: unknown;
     /**
-     * Success
+     * No Content
      */
     204: void;
 };
@@ -2977,7 +2823,7 @@ export type UploadEvidenceFileError = UploadEvidenceFileErrors[keyof UploadEvide
 
 export type UploadEvidenceFileResponses = {
     /**
-     * Success
+     * OK
      */
     200: UploadEvidenceFilePaymentDisputeResponse;
 };
@@ -3025,7 +2871,7 @@ export type AddEvidenceError = AddEvidenceErrors[keyof AddEvidenceErrors];
 
 export type AddEvidenceResponses = {
     /**
-     * Success
+     * OK
      */
     200: AddEvidencePaymentDisputeResponse;
 };
@@ -3073,11 +2919,11 @@ export type UpdateEvidenceError = UpdateEvidenceErrors[keyof UpdateEvidenceError
 
 export type UpdateEvidenceResponses = {
     /**
-     * Success
+     * OK
      */
     200: unknown;
     /**
-     * Success
+     * No Content
      */
     204: void;
 };

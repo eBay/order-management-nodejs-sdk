@@ -85,7 +85,7 @@ export type ContactAddress = {
      */
     city?: string;
     /**
-     * The country of the address, represented as two-letter <a href="https://www.iso.org/iso-3166-country-codes.html" title="https://www.iso.org" target="_blank">ISO 3166</a> country code. For example, <code>US</code> represents the United States and <code>DE</code> represents Germany.
+     * The country of the address, represented as a two-letter <a href="https://www.iso.org/iso-3166-country-codes.html" title="https://www.iso.org" target="_blank">ISO 3166</a> country code. For example, <code>US</code> represents the United States and <code>DE</code> represents Germany.
      */
     countryCode: CountryCodeEnum;
     /**
@@ -128,7 +128,7 @@ export type CreateShipmentFromQuoteRequest = {
      */
     rateId: string;
     /**
-     * The optional return address and contact details for the shipment. The return address is printed on the shipping label. If not specified, the return address defaults to the <strong>shipFrom</strong> address returned in shipping quote.
+     * The optional return address and contact details for the shipment. The return address is printed on the shipping label. If not specified, the return address defaults to the <strong>shipFrom</strong> address returned in the shipping quote.
      */
     returnTo?: Contact;
     /**
@@ -197,7 +197,7 @@ export type Error = {
      */
     outputRefIds?: Array<string>;
     /**
-     * An array of name/value pairs that describe details the error condition. These are useful when multiple errors are returned.
+     * An array of name/value pairs that describe details of the error condition. These are useful when multiple errors are returned.
      */
     parameters?: Array<ErrorParameter>;
     /**
@@ -274,7 +274,7 @@ export type ErrorParameterV3 = {
 };
 
 /**
- * This enum contains the supported units of measure that can be used to express the linear dimensions a package to be shipped. | - **INCH**: The dimensions are expressed in inches. - **FEET**: The dimensions are expressed in feet. - **CENTIMETER**: The dimensions are expressed in centimeters. - **METER**: The dimensions are expressed in meters.
+ * This enum contains the supported units of measure that can be used to express the linear dimensions of a package to be shipped. | - **INCH**: The dimensions are expressed in inches. - **FEET**: The dimensions are expressed in feet. - **CENTIMETER**: The dimensions are expressed in centimeters. - **METER**: The dimensions are expressed in meters.
  */
 export type LengthUnitOfMeasureEnum = 'INCH' | 'FEET' | 'CENTIMETER' | 'METER';
 
@@ -333,7 +333,7 @@ export type PickupSlot = {
      */
     pickupSlotStartTime?: string;
     /**
-     * The time zone of the pickup location, returned as <a href="https://www.iana.org/time-zones " target="_blank">Time Zone Database</a> ID (also known as an Olson time zone ID).
+     * The time zone of the pickup location, returned as a <a href="https://www.iana.org/time-zones " target="_blank">Time Zone Database</a> ID (also known as an Olson time zone ID).
      */
     pickupSlotTimeZone?: string;
 };
@@ -549,7 +549,7 @@ export type ShipmentCancellation = {
 };
 
 /**
- * This enum defines the possible states for a shipment cancellation. | - **CANCELLATION_REQUESTED**: A shipment cancellation requests has been submitted. The carrier will accept or reject the cancellation at a later stage. - **CANCELLATION_ACCEPTED**: The shipment cancellation has been accepted by the carrier. - **CANCELLATION_REJECTED**: The shipment cancellation has been rejected by the carrier.
+ * This enum defines the possible states for a shipment cancellation. | - **CANCELLATION_REQUESTED**: A shipment cancellation request has been submitted. The carrier will accept or reject the cancellation at a later stage. - **CANCELLATION_ACCEPTED**: The shipment cancellation has been accepted by the carrier. - **CANCELLATION_REJECTED**: The shipment cancellation has been rejected by the carrier.
  */
 export type ShipmentCancellationStatusEnum = 'CANCELLATION_REQUESTED' | 'CANCELLATION_ACCEPTED' | 'CANCELLATION_REJECTED';
 
